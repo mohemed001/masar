@@ -28,6 +28,9 @@
 
   // مستويات CEFR بالترتيب، وأي حاجة مش محددة بتروح آخر القايمة
   const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];
+  const SKILLS = (D.skills || { full: "كورس كامل" });
+  const skillOf = (c) => (c.skill && SKILLS[c.skill] ? c.skill : "full");
+  const skillLabel = (id) => SKILLS[id] || "كورس كامل";
   const levelLabel = (v) => (v ? v : "مش محدد");
   const levelRank = (v) => { const i = LEVELS.indexOf(v); return i === -1 ? LEVELS.length : i; };
   const langRank = (l) => { const i = LANGS.findIndex((x) => x.id === l); return i === -1 ? LANGS.length : i; };
@@ -206,15 +209,25 @@
       </a>
     `).join("");
 
+    const KIND_IDS = ["grammar", "listening", "reading", "speaking", "vocab", "exams"];
+    const kindCount = (k) => courses.filter((c) => (c.skill || "full") === k).length;
+    $("kinds-head").innerHTML = `<h2 id="kinds-title">${esc(D.kindsTitle)}</h2><p>${esc(D.kindsLede)}</p>`;
+    $("kinds-grid").innerHTML = KIND_IDS.map((k) => {
+      const n = kindCount(k);
+      const desc = (D.skillsDesc && D.skillsDesc[k]) || "";
+      return `
+      <button class="kind${n ? "" : " kind--soon"}" type="button" data-kind="${esc(k)}" ${n ? "" : "disabled"}>
+        <span class="kind__t">${esc(SKILLS[k] || k)}</span>
+        <span class="kind__d">${esc(desc)}</span>
+        <span class="kind__n">${n ? `${n} كورس` : "قريبًا"}</span>
+      </button>`;
+    }).join("");
+
     $("courses-head").innerHTML = `<h2 id="courses-title">${esc(D.coursesTitle)}</h2><p>${esc(D.coursesLede)}</p>`;
     $("courses-hint").textContent = D.coursesHint;
 
     // ترتيب الكورسات: اللغة، وبعدين المستوى من A0 لفوق، وغير المحدد آخر حاجة
     courses = courses.slice().sort((x, y) => (langRank(x.lang) - langRank(y.lang)) || (levelRank(x.level || "") - levelRank(y.level || "")));
-
-    const SKILLS = D.skills || { full: "كورس كامل" };
-    const skillOf = (c) => (c.skill && SKILLS[c.skill] ? c.skill : "full");
-    const skillLabel = (id) => SKILLS[id] || "كورس كامل";
 
     const state = { lang: "all", skill: "all", level: "all" };
 
@@ -313,6 +326,15 @@
         state[b.dataset.key] = b.dataset.value;
         applyFilters();
       });
+    });
+    $("kinds-grid").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-kind]");
+      if (!b || b.disabled) return;
+      state.skill = b.dataset.kind;
+      state.lang = "all";
+      state.level = "all";
+      applyFilters();
+      document.getElementById("courses").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     $("langs-grid").addEventListener("click", (e) => {
       const a = e.target.closest("[data-filter-lang]");
