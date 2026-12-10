@@ -1,0 +1,26 @@
+name: rename files
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename uploaded files
+        run: |
+          set -x
+          pairs="1-index.html:index.html 2-admin.html:admin.html 3-styles.css:styles.css 4-admin.css:admin.css 5-data.js:data.js 6-app.js:app.js 7-admin.js:admin.js 8-favicon.svg:favicon.svg 9-kufi-bold.ttf:kufi-bold.ttf 10-sans-regular.ttf:sans-regular.ttf 11-sans-semibold.ttf:sans-semibold.ttf 12-README.md:README.md"
+          for p in $pairs; do
+            old="${p%%:*}"
+            new="${p##*:}"
+            if [ -f "$old" ]; then git mv "$old" "$new"; fi
+          done
+          git config user.name "masar"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q .github/workflows/rename.yml
+          git add -A
+          git commit -m "rename files to their real names" || exit 0
+          git push
