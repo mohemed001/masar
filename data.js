@@ -810,6 +810,45 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الموقع الرسمي، ومفيش ترخيص لإعادة نشر النماذج."
+    },
+    {
+      id: "es-forvo",
+      title: "Forvo — قاموس النطق الإسباني",
+      lang: "es", skill: "speaking", level: "A1", levelRaw: "كل المستويات (وصف الموقع)",
+      source: "Forvo",
+      url: "https://forvo.com/languages/es/",
+      desc: "اسمع أي كلمة إسبانية بنطق متحدثين أصليين من بلاد مختلفة، وقارن النطق.",
+      meta: ["نطق مسجّل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "التسجيلات من مستخدمين، ومفيش ترخيص بيسمح بإعادة نشرها."
+    },
+    {
+      id: "fr-forvo",
+      title: "Forvo — قاموس النطق الفرنسي",
+      lang: "fr", skill: "speaking", level: "A1", levelRaw: "كل المستويات (وصف الموقع)",
+      source: "Forvo",
+      url: "https://forvo.com/languages/fr/",
+      desc: "اسمع أي كلمة فرنسية بنطق متحدثين أصليين، وقارن بين لهجات مختلفة.",
+      meta: ["نطق مسجّل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "التسجيلات من مستخدمين، ومفيش ترخيص لإعادة نشرها."
+    },
+    {
+      id: "es-proficiency-exercises",
+      title: "Spanish Proficiency Exercises",
+      lang: "es", skill: "speaking", level: "A2", levelRaw: "مستويات من المبتدئ للمتقدم (وصف الموقع)",
+      source: "جامعة تكساس — LAITS",
+      url: "https://www.laits.utexas.edu/spe/",
+      desc: "مقابلات فيديو قصيرة مع متحدثين أصليين، ومعاها تمارين فهم ومفردات ونطق.",
+      meta: ["فيديو + تمارين"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الصفحة مفيهاش نص ترخيص واضح، فبنوصّل لها باللينك بس."
     }
   ],
 

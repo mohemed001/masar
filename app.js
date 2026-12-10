@@ -35,8 +35,8 @@
   const levelRank = (v) => { const i = LEVELS.indexOf(v); return i === -1 ? LEVELS.length : i; };
   const langRank = (l) => { const i = LANGS.findIndex((x) => x.id === l); return i === -1 ? LANGS.length : i; };
   const ACCESS = {
-    open: { label: "ينفع نعيد نشره", cls: "badge--open" },
-    link: { label: "لينك للمصدر بس", cls: "badge--link" }
+    open: { label: "ينفع نعيد نشره", short: "مفتوح", cls: "badge--open" },
+    link: { label: "لينك للمصدر بس", short: "لينك", cls: "badge--link" }
   };
 
   /* ---------- CSV (للكورسات اللي جاية من Google Sheet) ---------- */
@@ -254,10 +254,15 @@
         levels.map((l) => ({ id: l, label: levelLabel(l), count: courses.filter((c) => (c.level || "") === l).length }))
       ), "level");
 
+    const durOf = (c) => {
+      const m = (c.meta || []).find((x) => /ساعة|ساعات|دقيقة|درس|دروس|صفحة|وحدة|فيديو|حلقة/.test(x));
+      return m || "مدة مش معلنة";
+    };
+
     const card = (c) => {
       const a = ACCESS[c.access] || ACCESS.link;
       return `
-      <article class="course" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}">
+      <article class="course" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
           <span class="badge ${a.cls}">${esc(a.label)}</span>
@@ -266,6 +271,8 @@
           <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>
         </h3>
         <p class="course__source">${esc(c.source)}<span class="course__skill">${esc(skillLabel(skillOf(c)))}</span></p>
+        <p class="course__line"><span>${esc(levelLabel(c.level))}</span><span>${esc(durOf(c))}</span><span>${esc(a.short)}</span></p>
+        <p class="course__learn-t">ماذا هتتعلم</p>
         <p class="course__desc">${esc(c.desc)}</p>
         <ul class="course__specs">${(c.meta || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
         <div class="course__lic">
@@ -282,12 +289,25 @@
       </article>`;
     };
 
-    // كل لغة ليها قسم لوحده، وجوّه القسم الترتيب بالمستوى من A0 لفوق
-    $("courses-grid").innerHTML = langIds.map((l) => {
-      const list = courses.filter((c) => c.lang === l.id);
-      const info = (D.langInfo && D.langInfo[l.id]) || "";
-      const ls = skillIds.filter((k) => list.some((c) => skillOf(c) === k));
-      return `
+    // كل لغة ليها قسم لوحده، وجوّه القسم الترتيب حسب اختيار الزائر
+    let sortMode = "level";
+    let pageSize = 12;
+    let query = "";
+
+    const sortList = (list) => {
+      const arr = list.slice();
+      if (sortMode === "title") arr.sort((x, y) => String(x.title).localeCompare(String(y.title), "ar"));
+      else if (sortMode === "source") arr.sort((x, y) => String(x.source).localeCompare(String(y.source), "ar"));
+      else arr.sort((x, y) => levelRank(x.level || "") - levelRank(y.level || ""));
+      return arr;
+    };
+
+    const paint = () => {
+      $("courses-grid").innerHTML = langIds.map((l) => {
+        const list = sortList(courses.filter((c) => c.lang === l.id));
+        const info = (D.langInfo && D.langInfo[l.id]) || "";
+        const ls = skillIds.filter((k) => list.some((c) => skillOf(c) === k));
+        return `
       <section class="lang-group" id="lang-${esc(l.id)}" data-group-lang="${esc(l.id)}">
         <div class="lang-group__head">
           <span class="lang-group__glyph">${esc(l.glyph)}</span>
@@ -299,33 +319,58 @@
         </div>
         <div class="grid grid--courses">${list.map(card).join("")}</div>
       </section>`;
-    }).join("");
+      }).join("");
+    };
 
     const applyFilters = () => {
-      let shown = 0;
-      document.querySelectorAll("#courses-grid .course").forEach((el) => {
-        const ok = (state.lang === "all" || el.dataset.lang === state.lang)
-          && (state.skill === "all" || el.dataset.skill === state.skill)
-          && (state.level === "all" || el.dataset.level === state.level);
-        el.hidden = !ok;
-        if (ok) shown++;
-      });
+      let shown = 0, total = 0;
       document.querySelectorAll("#courses-grid .lang-group").forEach((g) => {
-        g.hidden = !g.querySelector(".course:not([hidden])");
+        let vis = 0;
+        g.querySelectorAll(".course").forEach((el) => {
+          const ok = (state.lang === "all" || el.dataset.lang === state.lang)
+            && (state.skill === "all" || el.dataset.skill === state.skill)
+            && (state.level === "all" || el.dataset.level === state.level)
+            && (!query || (el.dataset.search || "").indexOf(query) !== -1);
+          if (ok) {
+            total++;
+            if (shown < pageSize) { el.hidden = false; shown++; vis++; } else { el.hidden = true; }
+          } else { el.hidden = true; }
+        });
+        g.hidden = vis === 0;
       });
       document.querySelectorAll(".filters .chip").forEach((b) => {
         b.setAttribute("aria-selected", String(state[b.dataset.key] === b.dataset.value));
       });
-      $("courses-hint").textContent = shown ? D.coursesHint : D.emptyText;
+      $("more").hidden = total <= pageSize;
+      $("courses-hint").textContent = total
+        ? (total > shown ? `ببنين ${shown} من ${total} كورس. اضغط "إظهار المزيد" تشوف الباقي.` : D.coursesHint)
+        : D.emptyText;
     };
+
+    paint();
 
     document.querySelectorAll(".filters").forEach((row) => {
       row.addEventListener("click", (e) => {
         const b = e.target.closest(".chip");
         if (!b) return;
         state[b.dataset.key] = b.dataset.value;
+        pageSize = 12;
         applyFilters();
       });
+    });
+    $("search").addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      pageSize = 12;
+      applyFilters();
+    });
+    $("sort").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      paint();
+      applyFilters();
+    });
+    $("more").addEventListener("click", () => {
+      pageSize += 12;
+      applyFilters();
     });
     $("kinds-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-kind]");
@@ -333,6 +378,7 @@
       state.skill = b.dataset.kind;
       state.lang = "all";
       state.level = "all";
+      pageSize = 12;
       applyFilters();
       document.getElementById("courses").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -342,6 +388,7 @@
       state.lang = a.dataset.filterLang;
       state.skill = "all";
       state.level = "all";
+      pageSize = 12;
       applyFilters();
     });
 

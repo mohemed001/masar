@@ -808,3 +808,16 @@ body.hide-ph .sample-tag { display: none; }
 .kind__n { margin-block-start: 4px; font-size: 12px; color: var(--teal); background: var(--sand-2); border-radius: 999px; padding: 2px 10px; }
 .kind--soon { opacity: .55; cursor: default; }
 .kind--soon .kind__n { color: var(--ink-3); }
+
+/* ---------- v6: شريط البحث والترتيب، سطر الكارت، إظهار المزيد ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 8px;align-items:flex-end}
+.toolbar__search{flex:1 1 320px;display:flex;flex-direction:column;gap:6px}
+.toolbar__sort{flex:0 0 210px;display:flex;flex-direction:column;gap:6px}
+.toolbar__label{font-size:.82rem;color:var(--ink-soft);font-weight:600}
+.toolbar input[type="search"],.toolbar select{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.toolbar input[type="search"]:focus,.toolbar select:focus{outline:2px solid var(--clay);outline-offset:1px}
+.course__line{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px;font-size:.8rem;color:var(--ink-soft)}
+.course__line span{background:var(--wash);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.course__learn-t{font-size:.78rem;font-weight:700;color:var(--clay);margin:0 0 2px}
+.more-wrap{display:flex;justify-content:center;margin:26px 0 0}
+@media(max-width:640px){.toolbar__sort{flex:1 1 100%}}

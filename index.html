@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="kufi-bold.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="preload" href="sans-regular.ttf" as="font" type="font/ttf" crossorigin />
-<link rel="stylesheet" href="styles.css?v=5" />
+<link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -88,7 +88,22 @@
       <div class="filters" id="filters-lang" role="group" aria-label="اختار اللغة"></div>
       <div class="filters" id="filters-skill" role="group" aria-label="اختار نوع التعلم"></div>
       <div class="filters" id="filters-level" role="group" aria-label="فلترة بالمستوى"></div>
+      <div class="toolbar">
+        <label class="toolbar__search">
+          <span class="toolbar__label">دوّر على كورس</span>
+          <input type="search" id="search" placeholder="اسم الكورس أو المصدر أو كلمة في الوصف…" autocomplete="off">
+        </label>
+        <label class="toolbar__sort">
+          <span class="toolbar__label">الترتيب</span>
+          <select id="sort">
+            <option value="level">المستوى (A0 → C1)</option>
+            <option value="title">الاسم (أبجدي)</option>
+            <option value="source">المصدر</option>
+          </select>
+        </label>
+      </div>
       <div id="courses-grid" aria-live="polite"></div>
+      <div class="more-wrap"><button class="btn btn--ghost" id="more" type="button" hidden>إظهار المزيد</button></div>
       <p class="hint" id="courses-hint"></p>
     </div>
   </section>
@@ -140,7 +155,7 @@
 
 <noscript><div class="wrap"><p class="hint">الصفحة محتاجة JavaScript عشان تظهر. فعّله وأعد تحميل الصفحة.</p></div></noscript>
 
-<script src="data.js?v=5" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="data.js?v=6" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
