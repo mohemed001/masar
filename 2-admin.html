@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مسار — لوحة التحكم</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0E4F46" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="kufi-bold.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+<header class="hdr is-stuck">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html" aria-label="مسار">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="12" fill="#0E4F46"/><path d="M11 30c0-7 4-9 9-9s9-2 9-9" fill="none" stroke="#E9DCC6" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4.5 4"/><circle cx="11" cy="30" r="3.1" fill="#C85C38"/><circle cx="20" cy="21" r="2.4" fill="#E9DCC6"/><circle cx="29" cy="12" r="3.1" fill="#D9A24A"/></svg>
+      </span>
+      <span class="brand__word">مسار</span>
+      <span class="admin__tag">لوحة التحكم</span>
+    </a>
+    <div class="admin__nav">
+      <a class="btn btn--ghost btn--sm" href="index.html">الموقع</a>
+      <a class="btn btn--teal btn--sm" href="index.html?local=1" target="_blank" rel="noopener">معاينة<span class="only-wide"> بالبيانات دي</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap admin__main">
+  <section class="admin__intro">
+    <h1>إدارة كورسات مسار</h1>
+    <p>من هنا تضيف كورس، تعدّل واحد، تحذف واحد، وترتّبهم. كل حاجة بالعربي، وبتشوف شكل الكارت وهو بيتكتب.</p>
+    <div class="admin__warn">
+      <h2>اقرأ ده الأول — يعني إيه «الحفظ في المتصفح»</h2>
+      <ul>
+        <li><b>التعديلات بتتحفظ في المتصفح ده بس</b> (على جهازك إنت). مفيش سيرفر بيستقبلها، والزوار مش هيشوفوها.</li>
+        <li>عشان تظهر للناس، لازم تعمل واحدة من التنتين: <b>تنزّل ملف البيانات</b> وتحلّه محل <code>data.js</code> وترفعه، أو تحطّ الكورسات في <b>الشيت</b> المتوصل بالموقع.</li>
+        <li>لو مسحت بيانات المتصفح، أو فتحت من جهاز تاني، التعديلات دي تروح. <b>نزّل الملف قبل ما تقفل.</b></li>
+        <li>زرار «معاينة بالبيانات دي» بيفتح الموقع بنسختك المحلية، وبيبان عليه إنها معاينة.</li>
+      </ul>
+    </div>
+    <div class="admin__source" id="source-box"></div>
+  </section>
+
+  <section class="admin__panel">
+    <div class="admin__list-head">
+      <p class="admin__hint">ترتيب الكورسات على الموقع: اللغة الأول، وبعدين المستوى من A0 لفوق، و«مش محدد» آخر حاجة. أزرار ▲▼ بتحدد الترتيب جوّه نفس المستوى بس.</p>
+<h2>الكورسات (<span id="count">0</span>)</h2>
+      <div class="admin__actions">
+        <button class="btn btn--clay btn--sm" id="add-btn" type="button">+ إضافة كورس</button>
+        <button class="btn btn--ghost btn--sm" id="export-btn" type="button">تنزيل ملف البيانات</button>
+        <button class="btn btn--ghost btn--sm" id="csv-btn" type="button">قالب الشيت (CSV)</button>
+        <button class="btn btn--ghost btn--sm" id="reset-btn" type="button">استعادة الأصلية</button>
+      </div>
+    </div>
+    <p class="admin__hint" id="status" role="status"></p>
+    <ol class="admin__list" id="list"></ol>
+  </section>
+
+  <section class="admin__editor" id="editor" hidden>
+    <div class="admin__editor-head">
+      <h2 id="editor-title">كورس جديد</h2>
+      <button class="btn btn--ghost btn--sm" id="cancel-btn" type="button">إلغاء</button>
+    </div>
+    <div class="admin__editor-body">
+      <form class="form admin__form" id="course-form" novalidate>
+        <div class="form__row">
+          <label for="a-title">عنوان الكورس *</label>
+          <input id="a-title" name="title" type="text" placeholder="مثال: إنجليزي للمحادثة — Level 1" required />
+        </div>
+        <div class="admin__two">
+          <div class="form__row">
+            <label for="a-lang">اللغة *</label>
+            <select id="a-lang" name="lang">
+              <option value="en">الإنجليزية</option>
+              <option value="es">الإسبانية</option>
+              <option value="tr">التركية</option>
+            </select>
+          </div>
+          <div class="form__row">
+            <label for="a-level">المستوى (CEFR)</label>
+            <select id="a-level" name="level"><option value="">مش محدد</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option></select>
+            <p class="admin__hint">A0 للمبتدئ خالص، و«مش محدد» لما المصدر مش بيقول مستوى. الوصف الأصلي بيتكتب في الخانة اللي تحت.</p>
+          </div>
+        </div>
+        <div class="form__row">
+          <label for="a-levelRaw">المستوى كما هو مكتوب على الموقع</label>
+          <input id="a-levelRaw" name="levelRaw" type="text" placeholder="مثال: Level 1: Introductory" />
+        </div>
+        <div class="form__row">
+          <label for="a-source">اسم المصدر *</label>
+          <input id="a-source" name="source" type="text" placeholder="مثال: OpenLearn — الجامعة المفتوحة (UK)" required />
+        </div>
+        <div class="form__row">
+          <label for="a-url">رابط صفحة الكورس *</label>
+          <input id="a-url" name="url" type="url" inputmode="url" placeholder="https://" required />
+        </div>
+        <div class="form__row">
+          <label for="a-desc">وصف قصير</label>
+          <textarea id="a-desc" name="desc" rows="3" placeholder="الكورس فيه إيه، ولمين"></textarea>
+        </div>
+        <div class="form__row">
+          <label for="a-meta">تفاصيل قصيرة (افصل بينها بعلامة |)</label>
+          <input id="a-meta" name="meta" type="text" placeholder="48 ساعة | فيديو + أوراق عمل" />
+        </div>
+        <fieldset class="admin__access">
+          <legend>الترخيص *</legend>
+          <label class="admin__radio">
+            <input type="radio" name="access" value="open" />
+            <span><b>ينفع نعيد نشره</b> — الترخيص بيسمح بالنسخ والنشر بشرط ذكر المصدر</span>
+          </label>
+          <label class="admin__radio">
+            <input type="radio" name="access" value="link" checked />
+            <span><b>لينك للمصدر بس</b> — مفيش ترخيص يسمح بإعادة النشر</span>
+          </label>
+        </fieldset>
+        <div class="form__row">
+          <label for="a-licence">اسم الترخيص</label>
+          <input id="a-licence" name="licence" type="text" placeholder="CC BY-SA 4.0 / ملكية عامة" />
+        </div>
+        <div class="form__row">
+          <label for="a-licenceUrl">رابط الترخيص (لازم لو الترخيص بيسمح بإعادة النشر)</label>
+          <input id="a-licenceUrl" name="licenceUrl" type="url" inputmode="url" placeholder="https://" />
+        </div>
+        <div class="form__row">
+          <label for="a-note">ملاحظة عن الترخيص أو المحتوى</label>
+          <textarea id="a-note" name="note" rows="2" placeholder="مثال: بعض الصور من طرف ثالث مستثناة من الترخيص"></textarea>
+        </div>
+        <p class="admin__err" id="form-err" role="alert"></p>
+        <div class="admin__form-actions">
+          <button class="btn btn--clay" type="submit" id="save-btn">حفظ الكورس</button>
+          <button class="btn btn--ghost" type="button" id="cancel-btn-2">إلغاء</button>
+        </div>
+      </form>
+
+      <aside class="admin__preview">
+        <h3>شكل الكارت في الموقع</h3>
+        <div id="preview"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="admin__sheet">
+    <h2>الشيت (اختياري، وده الأنضف على المدى الطويل)</h2>
+    <p>لو حطيت رابط شيت منشور، الموقع بيقرأ الكورسات منه بدل ملف البيانات، وأي تعديل في الشيت بيظهر للناس من غير ما ترفع أي حاجة.</p>
+    <ol class="admin__steps">
+      <li>اعمل Google Sheet، وحط في أول صف الأعمدة دي بالترتيب: <code>id, title, lang, level, levelRaw, source, url, desc, meta, access, licence, licenceUrl, note</code> (زرار «قالب الشيت» بينزّلك نفس الأعمدة بالبيانات الحالية).</li>
+      <li>في عمود <code>lang</code> اكتب <code>en</code> أو <code>es</code> أو <code>tr</code>، وفي <code>access</code> اكتب <code>open</code> أو <code>link</code>، وفي <code>meta</code> افصل بين التفاصيل بعلامة <code>|</code>.</li>
+      <li>من الشيت: File → Share → Publish to web → اختار الصفحة بصيغة <b>Comma-separated values (.csv)</b> → انسخ الرابط.</li>
+      <li>حطّ الرابط في <code>data.js</code> جوه <code>sheet.csvUrl</code> — ده المكان الوحيد. لو الشيت وقع، الموقع بيرجع لملف البيانات تلقائيًا.</li>
+    </ol>
+    <p class="admin__hint">حالة الرابط دلوقتي: <span id="sheet-state"></span></p>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__legal"><span>مسار — لوحة التحكم</span><span>مفيش أي حاجة بتترفع من هنا لوحدها</span></div>
+</footer>
+
+<script src="data.js" defer></script>
+<script src="admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+/* مسار — بيرسم الدليل من data.js، وبيقرأ الكورسات من Google Sheet لو الرابط متظبط */
+(function () {
+  "use strict";
+  const D = window.MASAR;
+  if (!D) return;
+
+  // قسم «اقترح كورس» بيظهر بس لما يكون فيه رقم واتساب متظبط في data.js (contact.whatsapp)
+  const FORM_ENDPOINT = String((D.contact && D.contact.formEndpoint) || "").trim();
+  const FORM_KEY = String((D.contact && D.contact.formKey) || "").trim();
+  const SUGGEST_ON = Boolean(FORM_ENDPOINT || String((D.contact && D.contact.whatsapp) || "").replace(/[^\d]/g, ""));
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isPh = (v) => v && typeof v === "object" && v.ph;
+  const val = (v) => (isPh(v) ? `<span class="ph">${esc(v.v)}</span>` : esc(v));
+  const empty = (v, label) => (v && String(v).trim() ? esc(v) : `<span class="ph ph--empty">${esc(label)}</span>`);
+
+  const LANGS = [
+    { id: "en", glyph: "EN", name: "الإنجليزية" },
+    { id: "es", glyph: "ES", name: "الإسبانية" },
+    { id: "tr", glyph: "TR", name: "التركية" }
+  ];
+  const langName = (id) => (LANGS.find((l) => l.id === id) || {}).name || "";
+
+  // مستويات CEFR بالترتيب، وأي حاجة مش محددة بتروح آخر القايمة
+  const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];
+  const levelLabel = (v) => (v ? v : "مش محدد");
+  const levelRank = (v) => { const i = LEVELS.indexOf(v); return i === -1 ? LEVELS.length : i; };
+  const langRank = (l) => { const i = LANGS.findIndex((x) => x.id === l); return i === -1 ? LANGS.length : i; };
+  const ACCESS = {
+    open: { label: "ينفع نعيد نشره", cls: "badge--open" },
+    link: { label: "لينك للمصدر بس", cls: "badge--link" }
+  };
+
+  /* ---------- CSV (للكورسات اللي جاية من Google Sheet) ---------- */
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false;
+        } else field += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === ",") { row.push(field); field = ""; }
+      else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (ch === "\r") { /* skip */ }
+      else field += ch;
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter((r) => r.some((c) => c.trim() !== ""));
+  }
+
+  // أسماء الأعمدة: عربي أو إنجليزي، والاتنين مقبولين
+  const COLS = {
+    id: ["id", "المعرف"],
+    title: ["title", "العنوان", "اسم الكورس"],
+    lang: ["lang", "اللغة"],
+    level: ["level", "المستوى"],
+    levelRaw: ["levelRaw", "وصف المستوى", "المستوى على الموقع"],
+    source: ["source", "المصدر"],
+    url: ["url", "الرابط"],
+    desc: ["desc", "الوصف", "وصف الكورس"],
+    meta: ["meta", "تفاصيل", "التفاصيل"],
+    access: ["access", "نوع الترخيص", "الترخيص"],
+    licence: ["licence", "license", "اسم الترخيص"],
+    licenceUrl: ["licenceUrl", "licenseUrl", "رابط الترخيص"],
+    note: ["note", "ملاحظة", "ملاحظات"]
+  };
+  const LANG_ALIASES = {
+    "الإنجليزية": "en", "انجليزي": "en", "إنجليزي": "en", "english": "en", en: "en",
+    "الإسبانية": "es", "الاسبانية": "es", "إسباني": "es", "spanish": "es", es: "es",
+    "التركية": "tr", "تركي": "tr", "turkish": "tr", tr: "tr"
+  };
+  const ACCESS_ALIASES = {
+    open: "open", "open licence": "open", "ينفع نعيد نشره": "open", "مفتوح": "open",
+    link: "link", "لينك": "link", "لينك للمصدر بس": "link", "link only": "link"
+  };
+
+  function rowsToCourses(rows) {
+    if (!rows.length) return [];
+    const header = rows[0].map((h) => h.trim());
+    const pick = (row, key) => {
+      for (const name of COLS[key]) {
+        const i = header.findIndex((h) => h.toLowerCase() === name.toLowerCase());
+        if (i !== -1) return (row[i] || "").trim();
+      }
+      return "";
+    };
+    return rows.slice(1).map((r, n) => {
+      const lang = LANG_ALIASES[pick(r, "lang").toLowerCase()] || LANG_ALIASES[pick(r, "lang")] || "";
+      const access = ACCESS_ALIASES[pick(r, "access").toLowerCase()] || ACCESS_ALIASES[pick(r, "access")] || "link";
+      const url = pick(r, "url");
+      return {
+        id: pick(r, "id") || "row-" + (n + 2),
+        title: pick(r, "title"),
+        lang,
+        level: pick(r, "level") || "غير محدد",
+        levelRaw: pick(r, "levelRaw"),
+        source: pick(r, "source"),
+        url,
+        desc: pick(r, "desc"),
+        meta: pick(r, "meta").split("|").map((s) => s.trim()).filter(Boolean),
+        access,
+        licence: pick(r, "licence"),
+        licenceUrl: pick(r, "licenceUrl"),
+        note: pick(r, "note")
+      };
+    }).filter((c) => c.title && c.url && LANGS.some((l) => l.id === c.lang));
+  }
+
+  const DATA_TIMEOUT = 5000;
+
+  function withTimeout(promise, ms) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error("timeout")), ms);
+      promise.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+    });
+  }
+
+  // الترتيب: بيانات محلية للمعاينة (?local=1) ← Google Sheet ← الملف المرفق
+  async function loadCourses() {
+    const params = new URLSearchParams(location.search);
+    if (params.get("local") === "1") {
+      try {
+        const saved = JSON.parse(localStorage.getItem("masar.courses.v1") || "null");
+        if (saved && Array.isArray(saved) && saved.length) return { courses: saved, source: "local" };
+      } catch (e) { /* ignore */ }
+    }
+    const sheetUrl = (D.sheet && D.sheet.csvUrl || "").trim();
+    if (sheetUrl) {
+      try {
+        const res = await withTimeout(fetch(sheetUrl, { cache: "no-store" }), DATA_TIMEOUT);
+        if (res.ok) {
+          const list = rowsToCourses(parseCSV(await res.text()));
+          if (list.length) return { courses: list, source: "sheet" };
+        }
+      } catch (e) { /* fallback */ }
+    }
+    return { courses: D.courses.slice(), source: "file" };
+  }
+
+  /* ---------- rendering ---------- */
+  function render(courses, source) {
+    const D2 = Object.assign({}, D, { courses });
+
+    if (D.preview) {
+      $("notice-text").textContent = D.notice;
+      $("notice").hidden = false;
+    }
+
+    $("hero-copy").innerHTML = `
+      <span class="eyebrow">${esc(D.hero.eyebrow)}</span>
+      <h1 id="hero-title">${esc(D.hero.title)} <em>${esc(D.hero.titleAccent)}</em></h1>
+      <p class="hero__lede">${esc(D.hero.lede)}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--clay" href="${esc(D.hero.primary.href)}">${esc(D.hero.primary.label)}</a>
+        <a class="btn btn--ghost" href="${esc(D.hero.secondary.href)}">${esc(D.hero.secondary.label)}</a>
+      </div>
+      <div class="hero__trust">${D.hero.points.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+    `;
+
+    const countByLang = (id) => courses.filter((c) => c.lang === id).length;
+    $("hero-art").innerHTML = `
+      <div class="routecard routecard--index">
+        <div class="routecard__top">
+          <span class="routecard__label">الدليل دلوقتي</span>
+          <span class="routecard__pill">${courses.length} كورس</span>
+        </div>
+        <ul class="routecard__list">
+          ${LANGS.map((l) => `
+            <li class="routecard__item routecard__item--row">
+              <span class="routecard__node">${esc(l.glyph)}</span>
+              <span class="routecard__row">
+                <span class="routecard__t">${esc(l.name)}</span>
+                <span class="routecard__d">${countByLang(l.id)} كورس</span>
+              </span>
+            </li>`).join("")}
+        </ul>
+        <div class="routecard__foot">آخر تحقق من الروابط: ${esc(D.checkedOn)}</div>
+      </div>
+    `;
+
+    const openCount = courses.filter((c) => c.access === "open").length;
+    const linkCount = courses.length - openCount;
+    const langCount = new Set(courses.map((c) => c.lang)).size;
+    $("stats-in").innerHTML = [
+      { v: String(courses.length), l: "كورس مجاني متأكد منه" },
+      { v: String(langCount), l: "لغة في الدليل" },
+      { v: String(openCount), l: "كورس ترخيصه يسمح بإعادة النشر" },
+      { v: String(linkCount), l: "كورس بنوصّل له باللينك بس" }
+    ].map((s) => `<div class="stat"><span class="stat__v" dir="ltr">${esc(s.v)}</span><span class="stat__l">${esc(s.l)}</span></div>`).join("");
+
+    $("langs-head").innerHTML = `<h2 id="langs-title">${esc(D.langsTitle)}</h2><p>${esc(D.langsLede)}</p>`;
+    $("langs-grid").innerHTML = LANGS.filter((l) => countByLang(l.id) > 0).map((l) => `
+      <a class="lang" href="#courses" data-filter-lang="${esc(l.id)}">
+        <span class="lang__glyph">${esc(l.glyph)}</span>
+        <span class="lang__name">${esc(l.name)}</span>
+        <span class="lang__meta">${countByLang(l.id)} كورس</span>
+        <span class="lang__foot">شوف الكورسات</span>
+      </a>
+    `).join("");
+
+    $("courses-head").innerHTML = `<h2 id="courses-title">${esc(D.coursesTitle)}</h2><p>${esc(D.coursesLede)}</p>`;
+    $("courses-hint").textContent = D.coursesHint;
+
+    // ترتيب الكورسات: اللغة، وبعدين المستوى من A0 لفوق، وغير المحدد آخر حاجة
+    courses = courses.slice().sort((x, y) => (langRank(x.lang) - langRank(y.lang)) || (levelRank(x.level || "") - levelRank(y.level || "")));
+
+    const state = { lang: "all", level: "all", access: "all" };
+
+    const chipRow = (el, label, options, key) => {
+      el.innerHTML = `<span class="filters__label">${esc(label)}</span>` + options.map((o) => `
+        <button class="chip" type="button" data-key="${key}" data-value="${esc(o.id)}" aria-selected="${o.id === "all"}">${esc(o.label)}${o.count != null ? ` <span class="chip__n">${o.count}</span>` : ""}</button>
+      `).join("");
+    };
+
+    const levels = LEVELS.concat([""]).filter((l) => courses.some((c) => (c.level || "") === l));
+
+    chipRow($("filters-lang"), D.filterLangLabel,
+      [{ id: "all", label: "الكل", count: courses.length }].concat(
+        LANGS.filter((l) => countByLang(l.id) > 0).map((l) => ({ id: l.id, label: l.name, count: countByLang(l.id) }))
+      ), "lang");
+    chipRow($("filters-level"), D.filterLevelLabel,
+      [{ id: "all", label: "الكل", count: courses.length }].concat(
+        levels.map((l) => ({ id: l, label: levelLabel(l), count: courses.filter((c) => (c.level || "") === l).length }))
+      ), "level");
+    chipRow($("filters-access"), D.filterAccessLabel, [
+      { id: "all", label: "الكل", count: courses.length },
+      { id: "open", label: ACCESS.open.label, count: openCount },
+      { id: "link", label: ACCESS.link.label, count: linkCount }
+    ], "access");
+
+    const card = (c) => {
+      const a = ACCESS[c.access] || ACCESS.link;
+      return `
+      <article class="course" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-access="${esc(c.access)}">
+        <div class="course__top">
+          <span class="lvl">${esc(levelLabel(c.level))}</span>
+          <span class="badge ${a.cls}">${esc(a.label)}</span>
+        </div>
+        <h3 class="course__title">
+          <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>
+        </h3>
+        <p class="course__source">${esc(c.source)}</p>
+        <p class="course__desc">${esc(c.desc)}</p>
+        <ul class="course__specs">${(c.meta || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+        <div class="course__lic">
+          <span class="course__lic-t">الترخيص:</span>
+          ${c.licenceUrl
+            ? `<a href="${esc(c.licenceUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.licence || "رابط الترخيص")}</a>`
+            : `<span>${esc(c.licence || "—")}</span>`}
+        </div>
+        <p class="course__note">${esc(c.note)}</p>
+        <div class="course__foot">
+          <span class="course__levelraw">المستوى على الموقع: ${esc(c.levelRaw || "—")}</span>
+          <a class="btn btn--ghost btn--sm" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">افتح الكورس ↗</a>
+        </div>
+      </article>`;
+    };
+
+    // كل لغة في مجموعة لوحدها، وجوّه المجموعة الترتيب بالمستوى من A0 لفوق
+    $("courses-grid").innerHTML = LANGS.filter((l) => courses.some((c) => c.lang === l.id)).map((l) => {
+      const list = courses.filter((c) => c.lang === l.id);
+      return `
+      <section class="lang-group" data-group-lang="${esc(l.id)}">
+        <h3 class="lang-group__t">${esc(l.name)}<span class="lang-group__n">${list.length} كورس</span></h3>
+        <div class="grid grid--courses">${list.map(card).join("")}</div>
+      </section>`;
+    }).join("");
+
+    const applyFilters = () => {
+      let shown = 0;
+      document.querySelectorAll("#courses-grid .course").forEach((el) => {
+        const ok = (state.lang === "all" || el.dataset.lang === state.lang)
+          && (state.level === "all" || el.dataset.level === state.level)
+          && (state.access === "all" || el.dataset.access === state.access);
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      document.querySelectorAll("#courses-grid .lang-group").forEach((g) => {
+        g.hidden = !g.querySelector(".course:not([hidden])");
+      });
+      document.querySelectorAll(".filters .chip").forEach((b) => {
+        b.setAttribute("aria-selected", String(state[b.dataset.key] === b.dataset.value));
+      });
+      $("courses-hint").textContent = shown ? D.coursesHint : D.emptyText;
+    };
+
+    document.querySelectorAll(".filters").forEach((row) => {
+      row.addEventListener("click", (e) => {
+        const b = e.target.closest(".chip");
+        if (!b) return;
+        state[b.dataset.key] = b.dataset.value;
+        applyFilters();
+      });
+    });
+    $("langs-grid").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-filter-lang]");
+      if (!a) return;
+      state.lang = a.dataset.filterLang;
+      state.level = "all";
+      state.access = "all";
+      applyFilters();
+    });
+
+    $("how-head").innerHTML = `<h2 id="how-title">${esc(D.howTitle)}</h2><p>${esc(D.howLede)}</p>`;
+    $("steps-list").innerHTML = D.steps.map((s) => `
+      <li class="step"><span class="step__t">${esc(s.title)}</span><span class="step__d">${esc(s.desc)}</span></li>
+    `).join("");
+
+    $("legend-head").innerHTML = `<h2 id="legend-title">${esc(D.legend.title)}</h2><p>${esc(D.legend.lede)}</p>`;
+    $("legend-grid").innerHTML = D.legend.items.map((it) => `
+      <article class="legend-card legend-card--${esc(it.kind)}">
+        <span class="badge ${ACCESS[it.kind].cls}">${esc(it.name)}</span>
+        <p class="legend-card__d">${esc(it.desc)}</p>
+        <p class="legend-card__rule">${esc(it.rule)}</p>
+      </article>
+    `).join("");
+
+    $("suggest-copy").innerHTML = `
+      <h2 id="suggest-title">${esc(D.suggest.title)}</h2>
+      <p>${esc(D.suggest.lede)}</p>
+      <ul class="enroll__list">${D.suggest.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+    `;
+    $("f-lang").innerHTML = LANGS.map((l) => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join("")
+      + `<option value="لغة تانية">لغة تانية</option>`;
+    $("form-note").textContent = FORM_ENDPOINT ? "هنراجع كل اقتراح قبل ما ينزل على الموقع." : D.suggest.formNote;
+    if (FORM_ENDPOINT) {
+      const sb = $("suggest-form").querySelector('button[type="submit"]');
+      if (sb) sb.textContent = "ابعت الاقتراح";
+    }
+
+    $("suggest-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const note = $("form-note");
+      const title = f.title.value.trim();
+      const url = f.url.value.trim();
+      if (!title || !url) {
+        note.innerHTML = `<span class="ph ph--empty">اكتب اسم الكورس والرابط الأول.</span>`;
+        return;
+      }
+      const body = ["كورس مقترح — مسار", "الكورس: " + title, "الرابط: " + url, "اللغة: " + f.lang.value];
+      if (f.note.value.trim()) body.push("ملاحظة: " + f.note.value.trim());
+      if (FORM_ENDPOINT) {
+        note.textContent = "بنبعت الاقتراح…";
+        fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: FORM_KEY,
+            subject: "كورس مقترح — مسار",
+            from_name: "مسار — دليل كورسات اللغات",
+            course: title,
+            url: url,
+            lang: f.lang.value,
+            note: f.note.value.trim()
+          })
+        }).then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          note.textContent = "وصلنا اقتراحك، شكرًا. هنراجعه قبل ما ينزل على الموقع.";
+          f.reset();
+        }).catch(() => {
+          note.innerHTML = `<span class="ph ph--empty">الإرسال ماحصلش. جرّب تاني بعد شوية.</span>`;
+        });
+        return;
+      }
+
+      const num = (D.contact.whatsapp || "").replace(/[^\d]/g, "");
+      if (!num) {
+        note.innerHTML = `<span class="ph ph--empty">رقم واتساب مسار لسه مش متظبط — ضيفه في data.js (contact.whatsapp) والزرار هيشتغل.</span>`;
+        return;
+      }
+      window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(body.join("\n")), "_blank", "noopener");
+      note.textContent = "فتحنا واتساب برسالة فيها تفاصيل الكورس — ابعتها وهنراجعها.";
+    });
+
+    if (!SUGGEST_ON) {
+      const sec = $("suggest");
+      if (sec) sec.style.display = "none";
+      document.querySelectorAll('a[href="#suggest"]').forEach((el) => { el.style.display = "none"; });
+    }
+
+    const C = D.contact;
+    $("footer-in").innerHTML = `
+      <div class="ftr__about">
+        <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="12" fill="#0E4F46"/><path d="M11 30c0-7 4-9 9-9s9-2 9-9" fill="none" stroke="#E9DCC6" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4.5 4"/><circle cx="11" cy="30" r="3.1" fill="#C85C38"/><circle cx="20" cy="21" r="2.4" fill="#E9DCC6"/><circle cx="29" cy="12" r="3.1" fill="#D9A24A"/></svg>
+        </span><span class="brand__word">${esc(D.brand.name)}</span></a>
+        <p>${esc(D.footer.about)}</p>
+        <p class="ftr__checked">آخر تحقق من الروابط: ${esc(D.checkedOn)}</p>
+      </div>
+      <div>
+        <h3>${esc(D.footer.colLinks.title)}</h3>
+        <ul>${D.footer.colLinks.items.filter((i) => SUGGEST_ON || i.href !== "#suggest").map((i) => `<li><a href="${esc(i.href)}">${esc(i.label)}</a></li>`).join("")}</ul>
+      </div>
+      <div>
+        <h3>${esc(D.footer.colContact.title)}</h3>
+        <ul>
+          <li>واتساب: ${empty(C.whatsapp, "ضيف رقم واتساب")}</li>
+          <li>إيميل: ${empty(C.email, "ضيف إيميل")}</li>
+        </ul>
+      </div>
+    `;
+    document.querySelector(".ftr").insertAdjacentHTML("beforeend",
+      `<div class="wrap ftr__legal">${D.footer.legal.map((l) => `<span>${val(l)}</span>`).join("")}</div>`);
+
+    const hdr = document.querySelector(".hdr");
+    const onScroll = () => hdr.classList.toggle("is-stuck", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const burger = $("burger");
+    burger.addEventListener("click", () => {
+      const open = document.body.classList.toggle("nav-open");
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "قفل القائمة" : "فتح القائمة");
+    });
+    $("nav").addEventListener("click", (e) => {
+      if (e.target.tagName === "A") {
+        document.body.classList.remove("nav-open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const toggle = $("ph-toggle");
+    const setPh = (show) => {
+      document.body.classList.toggle("hide-ph", !show);
+      toggle.setAttribute("aria-pressed", String(show));
+      toggle.textContent = show ? "إخفاء العناصر النائبة" : "إظهار العناصر النائبة";
+    };
+    toggle.addEventListener("click", () => setPh(document.body.classList.contains("hide-ph")));
+    setPh(true);
+
+    if (source === "local") {
+      document.body.insertAdjacentHTML("afterbegin",
+        `<div class="notice notice--local"><div class="wrap notice__in"><span class="notice__dot"></span>
+         <p>دي معاينة محلية بالبيانات اللي في متصفحك من لوحة التحكم. الزوار مش بيشوفوها.</p></div></div>`);
+    }
+
+    applyFilters();
+    document.documentElement.dataset.dataSource = source;
+    window.MASAR_READY = true;
+  }
+
+  loadCourses().then((r) => render(r.courses, r.source));
+})();
