@@ -268,10 +268,11 @@
     const card = (c) => {
       const a = ACCESS[c.access] || ACCESS.link;
       return `
-      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
+      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-taught="${esc(c.taughtIn || "")}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
+          ${c.taughtIn === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : ""}
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>
         <h3 class="course__title">
@@ -302,6 +303,7 @@
     let sortMode = "level";
     let pageSize = 12;
     let query = "";
+    let onlyAr = false;
 
     const sortList = (list) => {
       const arr = list.slice();
@@ -339,7 +341,8 @@
           const ok = (state.lang === "all" || el.dataset.lang === state.lang)
             && (state.skill === "all" || el.dataset.skill === state.skill)
             && (state.level === "all" || el.dataset.level === state.level)
-            && (!query || (el.dataset.search || "").indexOf(query) !== -1);
+            && (!query || (el.dataset.search || "").indexOf(query) !== -1)
+            && (!onlyAr || el.dataset.taught === "ar");
           if (ok) {
             total++;
             if (shown < pageSize) { el.hidden = false; shown++; vis++; } else { el.hidden = true; }
@@ -404,6 +407,11 @@
       const hits = q ? courses.filter((c) => [c.title, c.source, c.desc].join(" ").toLowerCase().indexOf(q) !== -1).slice(0, 6) : [];
       searchList.innerHTML = hits.map((c) => `<button type="button" class="suggest" data-jump="${esc(c.id)}"><span class="suggest__t">${esc(c.title)}</span><span class="suggest__s">${esc(c.source)} · ${esc(levelLabel(c.level))}${c.yt ? " · بيتشغل هنا" : ""}</span></button>`).join("");
       searchList.hidden = hits.length === 0;
+    });
+    $("only-ar").addEventListener("change", (e) => {
+      onlyAr = e.target.checked;
+      pageSize = 12;
+      applyFilters();
     });
     $("sort").addEventListener("change", (e) => {
       sortMode = e.target.value;
