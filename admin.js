@@ -102,7 +102,7 @@
 
   /* ---------- editor ---------- */
   const F = {
-    title: $("a-title"), lang: $("a-lang"), level: $("a-level"), levelRaw: $("a-levelRaw"),
+    title: $("a-title"), lang: $("a-lang"), skill: $("a-skill"), level: $("a-level"), levelRaw: $("a-levelRaw"),
     source: $("a-source"), url: $("a-url"), desc: $("a-desc"), meta: $("a-meta"),
     licence: $("a-licence"), licenceUrl: $("a-licenceUrl"), note: $("a-note")
   };
@@ -110,6 +110,7 @@
   function fill(c) {
     F.title.value = c.title || "";
     F.lang.value = c.lang || "en";
+    F.skill.value = c.skill || "full";
     F.level.value = c.level || "";
     F.levelRaw.value = c.levelRaw || "";
     F.source.value = c.source || "";
@@ -128,6 +129,7 @@
       id: editingId || "",
       title: F.title.value.trim(),
       lang: F.lang.value,
+      skill: F.skill.value || "full",
       level: F.level.value || "",
       levelRaw: F.levelRaw.value.trim(),
       source: F.source.value.trim(),
@@ -277,7 +279,7 @@
   });
 
   /* ---------- CSV template ---------- */
-  const CSV_COLS = ["id", "title", "lang", "level", "levelRaw", "source", "url", "desc", "meta", "access", "licence", "licenceUrl", "note"];
+  const CSV_COLS = ["id", "title", "lang", "skill", "level", "levelRaw", "source", "url", "desc", "meta", "access", "licence", "licenceUrl", "note"];
   const csvCell = (v) => {
     const s = Array.isArray(v) ? v.join(" | ") : String(v == null ? "" : v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;

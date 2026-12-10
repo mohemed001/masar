@@ -13,6 +13,28 @@
 const ph = (v) => ({ ph: true, v: String(v) });
 
 window.MASAR = {
+  // أنواع التعلم — كل كورس ليه نوع واحد أساسي
+  skills: {
+    full: "كورس كامل",
+    grammar: "دروس وقواعد",
+    listening: "استماع",
+    reading: "قراءة",
+    speaking: "محادثة ونطق",
+    vocab: "مفردات",
+    exams: "امتحانات"
+  },
+  filterLangLabel: "اللغة",
+  filterSkillLabel: "نوع التعلم",
+  filterLevelLabel: "المستوى",
+  langInfo: {
+    en: "من Everyday English للجامعة المفتوحة لكورسات VOA وBBC.",
+    es: "OpenLearn وFSI وMIT ومنهج Trayectos المفتوح.",
+    tr: "Her Şey Bir Merhaba ile Başlar وFSI ويونس إمره وجامعة يشار.",
+    fr: "OpenLearn وFSI وMIT وتمارين TV5MONDE.",
+    de: "OpenLearn وFSI وMIT وكورسات Deutsche Welle.",
+    it: "OpenLearn وFSI وMIT.",
+    ar: "FSI للعربية السعودية، ومشروع UC Davis، وكورسات الجزيرة."
+  },
   preview: false,
   notice: "",
 
@@ -65,10 +87,10 @@ window.MASAR = {
   ],
 
   langsTitle: "الكورسات حسب اللغة",
-  langsLede: "بنبدأ بالإنجليزي والإسباني والتركي، وبنضيف كل لغة نتأكد من كورساتها.",
+  langsLede: "سبع لغات لحد دلوقتي: إنجليزي، إسباني، تركي، فرنسي، ألماني، إيطالي، وعربي لغير الناطقين.",
 
   coursesTitle: "كل الكورسات",
-  coursesLede: "كل كورس هنا مجاني على صفحة صاحبه، ومفيش كورس متسجل من غير رابط وصفي وترخيص واضح.",
+  coursesLede: "اختار اللغة الأول، بعدين نوع التعلم (كورس كامل، دروس وقواعد، استماع…). جوّه كل لغة الكورسات مرتبة بالمستوى من A0 لفوق.",
   coursesHint: "اضغط على أي كورس وهو يفتح صفحة المصدر في تاب جديد.",
 
   filterLangLabel: "اللغة",
@@ -106,7 +128,7 @@ window.MASAR = {
     {
       id: "en-openlearn-everyday-english-1",
       title: "إنجليزي وظيفي — Everyday English 1",
-      lang: "en", level: "A0", levelRaw: "Level 1: Introductory",
+      lang: "en", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
       url: "https://www.open.edu/openlearn/languages/everyday-english-1/",
       desc: "مقدمة في مهارات الإنجليزية المستخدمة في الشغل والدراسة والحياة اليومية، ومكتوب إنها تحضير لمستوى Functional Skills Level 1.",
@@ -119,7 +141,7 @@ window.MASAR = {
     {
       id: "en-voa-lets-learn-english-1",
       title: "Let's Learn English — Level 1",
-      lang: "en", level: "A1", levelRaw: "كورس للمبتدئين (وصف الموقع)",
+      lang: "en", skill: "full", level: "A1", levelRaw: "كورس للمبتدئين (وصف الموقع)",
       source: "VOA Learning English — صوت أمريكا",
       url: "https://learningenglish.voanews.com/p/5644.html",
       desc: "52 أسبوع، درس كل أسبوع بفيديو، ومعاه أوراق عمل واختبارات، معمول بواسطة مدرّسين أمريكيين معتمدين.",
@@ -132,7 +154,7 @@ window.MASAR = {
     {
       id: "en-bbc-learning-english",
       title: "BBC Learning English",
-      lang: "en", level: "", levelRaw: "بتختار المستوى من الصفحة",
+      lang: "en", skill: "full", level: "", levelRaw: "بتختار المستوى من الصفحة",
       source: "BBC Learning English",
       url: "https://www.bbc.co.uk/learningenglish/",
       desc: "دروس ومقاطع وقصص إخبارية مبسطة، والصفحة بتقسّمها حسب المستوى اللي تختاره.",
@@ -145,7 +167,7 @@ window.MASAR = {
     {
       id: "es-openlearn-getting-started-spanish-1",
       title: "Getting started with Spanish 1",
-      lang: "es", level: "A0", levelRaw: "Level 1: Introductory",
+      lang: "es", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
       url: "https://www.open.edu/openlearn/languages/getting-started-spanish-1",
       desc: "أسبوعين من الأساسيات: تحيات، أرقام، ومواقف يومية، بمهام تفاعلية وشرح مبسّط.",
@@ -158,7 +180,7 @@ window.MASAR = {
     {
       id: "es-fsi-spanish-basic-1",
       title: "FSI Spanish Basic Course — Volume 1",
-      lang: "es", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      lang: "es", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "Live Lingua — كورسات FSI",
       url: "https://www.livelingua.com/course/fsi/spanish_basic_course_-_volume_1",
       desc: "كورس إسباني من معهد الخدمة الخارجية الأمريكي، متاح كملفات PDF وصوتيات للتحميل المباشر.",
@@ -171,7 +193,7 @@ window.MASAR = {
     {
       id: "es-mit-spanish-1",
       title: "MIT Spanish I",
-      lang: "es", level: "A2", levelRaw: "Level: Undergraduate",
+      lang: "es", skill: "full", level: "A2", levelRaw: "Level: Undergraduate",
       source: "MIT OpenCourseWare",
       url: "https://ocw.mit.edu/courses/21g-701-spanish-i-fall-2003/",
       desc: "مادة كورس إسباني أول من MIT، بمنهج وواجبات ومواد الكورس كاملة على OpenCourseWare.",
@@ -184,7 +206,7 @@ window.MASAR = {
     {
       id: "es-trayectos",
       title: "Trayectos — إسباني للمبتدئين",
-      lang: "es", level: "A1", levelRaw: "Novice learners (وصف الموقع)",
+      lang: "es", skill: "full", level: "A1", levelRaw: "Novice learners (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
       url: "https://trayectosoer.org/",
       desc: "منهج إسباني مفتوح للمبتدئين على سنة أولى، بكتاب PDF وميديا أصلية، وفيه نسخة مطبوعة اختيارية.",
@@ -197,7 +219,7 @@ window.MASAR = {
     {
       id: "tr-merhaba-coerll",
       title: "Her Şey Bir Merhaba ile Başlar — تركي",
-      lang: "tr", level: "B1", levelRaw: "Intermediate → Advanced (وصف الموقع)",
+      lang: "tr", skill: "full", level: "B1", levelRaw: "Intermediate → Advanced (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
       url: "https://merhaba.coerll.utexas.edu/",
       desc: "منهج تركي مفتوح بأربع وحدات عن المجتمع التركي، بكتاب PDF ونسخة Google Docs قابلة للتعديل وقناة فيديو.",
@@ -210,7 +232,7 @@ window.MASAR = {
     {
       id: "tr-fsi-turkish-basic-1",
       title: "FSI Turkish Basic Course — Volume 1",
-      lang: "tr", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      lang: "tr", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "Live Lingua — كورسات FSI",
       url: "https://www.livelingua.com/course/fsi/turkish-basic-course-(volume-1)",
       desc: "كورس تركي من معهد الخدمة الخارجية الأمريكي، ملفات PDF وصوتيات للتحميل المباشر.",
@@ -223,7 +245,7 @@ window.MASAR = {
     {
       id: "tr-yunus-emre",
       title: "Learn Turkish — Yunus Emre Institute",
-      lang: "tr", level: "", levelRaw: "مستويات مختلفة على الموقع",
+      lang: "tr", skill: "full", level: "", levelRaw: "مستويات مختلفة على الموقع",
       source: "Yunus Emre Institute (تركيا)",
       url: "https://turkce.yee.org.tr/en/",
       desc: "بوابة تعليم تركي مجانية من المعهد الثقافي التركي، فيها فيديوهات وكورسات أونلاين بمستويات.",
@@ -236,7 +258,7 @@ window.MASAR = {
     {
       id: "tr-yasar-university",
       title: "Learning Turkish — جامعة Yaşar",
-      lang: "tr", level: "", levelRaw: "وحدات (Modules) من غير تحديد CEFR",
+      lang: "tr", skill: "full", level: "", levelRaw: "وحدات (Modules) من غير تحديد CEFR",
       source: "Yaşar University",
       url: "https://turkish.yasar.edu.tr/?l=en",
       desc: "منصة تعليم تركي مجانية من جامعة تركية: فيديوهات محاضرات، ومسلسلات قصيرة، وألعاب، وترجمة عربية متاحة للفيديوهات.",
@@ -245,12 +267,312 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الصفحة بتقول إن التعلم مجاني على المنصة، ومفيش ترخيص بيسمح بإعادة نشر المواد."
+    },
+    {
+      id: "en-openlearn-everyday-english-2",
+      title: "إنجليزي وظيفي — Everyday English 2",
+      lang: "en", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/everyday-english-2/",
+      desc: "الجزء التاني بعد Everyday English 1: قراءة وكتابة واستماع في مواقف الشغل والدراسة، وفيه شهادة مشاركة وشارة رقمية.",
+      meta: ["48 ساعة", "شهادة مشاركة + شارة رقمية"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "en-voa-lets-learn-english-2",
+      title: "Let's Learn English — Level 2",
+      lang: "en", skill: "full", level: "A2", levelRaw: "كورس المستوى التاني (وصف الموقع)",
+      source: "VOA Learning English — صوت أمريكا",
+      url: "https://learningenglish.voanews.com/p/6765.html",
+      desc: "المستوى التاني من كورس VOA: دروس فيديو وصوت ونصوص، ومعاها خطط دروس واختبارات، وبيتبع المستوى الأول.",
+      meta: ["دروس فيديو + صوت", "ملكية عامة"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://learningenglish.voanews.com/p/5374.html",
+      note: "نص وصوت VOA ملكية عامة؛ لو هتعيد النشر اذكر المصدر."
+    },
+    {
+      id: "es-openlearn-getting-started-spanish-2",
+      title: "Getting started with Spanish 2",
+      lang: "es", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-spanish-2",
+      desc: "تكملة Getting started with Spanish 1: مهارات قراءة واستماع ومحادثة في مواقف يومية.",
+      meta: ["8 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "es-fsi-spanish-basic-2",
+      title: "FSI Spanish Basic Course — Volume 2",
+      lang: "es", skill: "full", level: "A2", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/spanish_basic_course_-_volume_2",
+      desc: "الجزء التاني من كورس FSI الإسباني: حوارات وتمارين نطق وقواعد، مع كتب PDF وصوت.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "tr-fsi-turkish-basic-2",
+      title: "FSI Turkish Basic Course — Volume 2",
+      lang: "tr", skill: "full", level: "A2", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/turkish-basic-course-(volume-2)",
+      desc: "الجزء التاني من كورس FSI التركي: حوارات ودروس قواعد ونطق، بكتب وصوت.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "fr-openlearn-getting-started-french-1",
+      title: "Getting started with French 1",
+      lang: "fr", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-french-1",
+      desc: "مقدمة في الفرنسية من أول كلمة: قراءة واستماع ومحادثة في مواقف يومية.",
+      meta: ["6 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "fr-openlearn-getting-started-french-2",
+      title: "Getting started with French 2",
+      lang: "fr", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-french-2",
+      desc: "تكملة الفرنسية 1: مهارات أوسع في القراءة والاستماع والكتابة.",
+      meta: ["6 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "fr-mit-french-1",
+      title: "French I — MIT OpenCourseWare",
+      lang: "fr", skill: "full", level: "A1", levelRaw: "Level: Undergraduate",
+      source: "MIT OpenCourseWare",
+      url: "https://ocw.mit.edu/courses/21g-301-french-i-fall-2004/",
+      desc: "كورس French I من MIT بمواده الكاملة على OCW: المنهج والواجبات والمواد السمعية.",
+      meta: ["مواد كورس كاملة", "بدون تسجيل"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://ocw.mit.edu/terms/",
+      note: "مواد MIT OCW بترخيص CC BY-NC-SA؛ الاستخدام غير التجاري مع ذكر المصدر."
+    },
+    {
+      id: "fr-fsi-french-basic-1",
+      title: "FSI French Basic Course — Volume 1",
+      lang: "fr", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/french---basic-course-(volume-1)",
+      desc: "كورس FSI الفرنسي الأساسي: حوارات ودروس نطق وقواعد، كتب وصوت للتحميل.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "fr-tv5monde-apprendre",
+      title: "Apprendre le français — TV5MONDE",
+      lang: "fr", skill: "listening", level: "A1", levelRaw: "مستويات من A1 لفوق (وصف الموقع)",
+      source: "TV5MONDE",
+      url: "https://apprendre.tv5monde.com/en",
+      desc: "تمارين فرنسية مجانية مبنية على فيديوهات TV5MONDE، مقسمة بالمستوى من A1 لفوق.",
+      meta: ["فيديو + تمارين", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "محتوى TV5MONDE متاح مجانًا على موقعهم، لكن مفيش ترخيص بيسمح بإعادة نشره هنا."
+    },
+    {
+      id: "de-openlearn-getting-started-german-1",
+      title: "Getting started with German 1",
+      lang: "de", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-german-1",
+      desc: "مقدمة في الألمانية: قراءة واستماع ومحادثة في مواقف يومية، من أول كلمة.",
+      meta: ["6 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "de-openlearn-getting-started-german-2",
+      title: "Getting started with German 2",
+      lang: "de", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-german-2",
+      desc: "تكملة الألمانية 1: مهارات أوسع في القراءة والاستماع والكتابة.",
+      meta: ["6 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "de-mit-german-1",
+      title: "German I — MIT OpenCourseWare",
+      lang: "de", skill: "full", level: "A1", levelRaw: "Level: Undergraduate",
+      source: "MIT OpenCourseWare",
+      url: "https://ocw.mit.edu/courses/21g-401-german-i-fall-2008/",
+      desc: "كورس German I من MIT: المنهج والواجبات والمواد الكاملة على OCW.",
+      meta: ["مواد كورس كاملة", "بدون تسجيل"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://ocw.mit.edu/terms/",
+      note: "مواد MIT OCW بترخيص CC BY-NC-SA؛ الاستخدام غير التجاري مع ذكر المصدر."
+    },
+    {
+      id: "de-fsi-german-basic-1",
+      title: "FSI German Basic Course — Volume 1",
+      lang: "de", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/german---basic-course---volume-1",
+      desc: "كورس FSI الألماني الأساسي: حوارات وقواعد ونطق، بكتب وصوت.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "de-dw-learn-german",
+      title: "Learn German — Deutsche Welle",
+      lang: "de", skill: "full", level: "A1", levelRaw: "مستويات من A1 لـ B2 (وصف الموقع)",
+      source: "Deutsche Welle",
+      url: "https://learngerman.dw.com/en/overview",
+      desc: "كورسات ألمانية مجانية من Deutsche Welle بمستويات من A1 لـ B2، فيديو وتمارين وصوت.",
+      meta: ["فيديو + تمارين", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "كورسات DW مجانية على موقعهم، لكن مفيش ترخيص بيسمح بإعادة نشرها هنا."
+    },
+    {
+      id: "it-openlearn-getting-started-italian-1",
+      title: "Getting started with Italian 1",
+      lang: "it", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-italian-1",
+      desc: "مقدمة في الإيطالية: قراءة واستماع ومحادثة في مواقف يومية، من أول كلمة.",
+      meta: ["6 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "it-openlearn-getting-started-italian-2",
+      title: "Getting started with Italian 2",
+      lang: "it", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/getting-started-italian-2",
+      desc: "تكملة الإيطالية 1: مهارات أوسع في القراءة والاستماع والكتابة.",
+      meta: ["6 ساعات", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
+      id: "it-mit-speak-italian",
+      title: "Speak Italian With Your Mouth Full — MIT",
+      lang: "it", skill: "speaking", level: "A1", levelRaw: "Level: Undergraduate",
+      source: "MIT OpenCourseWare",
+      url: "https://ocw.mit.edu/courses/es-s41-speak-italian-with-your-mouth-full-spring-2012/",
+      desc: "كورس محادثة إيطالي من MIT (ES.S41): دروس ومواد صوتية وفيديو للكورس كامل.",
+      meta: ["مواد كورس كاملة", "بدون تسجيل"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://ocw.mit.edu/terms/",
+      note: "مواد MIT OCW بترخيص CC BY-NC-SA؛ الاستخدام غير التجاري مع ذكر المصدر."
+    },
+    {
+      id: "it-fsi-italian-fast-1",
+      title: "FSI Italian FAST Course — Volume 1",
+      lang: "it", skill: "full", level: "A1", levelRaw: "FAST Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/italian_fast_course_-_volume_1",
+      desc: "كورس FSI الإيطالي المكثف (FAST) الجزء الأول: مواد استماع ونطق للمبتدئين.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "it-fsi-italian-fast-2",
+      title: "FSI Italian FAST Course — Volume 2",
+      lang: "it", skill: "full", level: "A2", levelRaw: "FAST Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/italian_fast_course_-_volume_2",
+      desc: "الجزء التاني من كورس FSI الإيطالي المكثف: حوارات وتمارين أطول.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "ar-fsi-saudi-arabic",
+      title: "FSI Saudi Arabian Arabic (Hijazi)",
+      lang: "ar", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
+      source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
+      url: "https://www.livelingua.com/course/fsi/saudi-arabian-arabic-course-(hijazi-dialect)",
+      desc: "كورس FSI للعربية السعودية (لهجة الحجاز): كتب وصوت ودروس محادثة للمبتدئين.",
+      meta: ["كتاب PDF + صوت", "تحميل مباشر"],
+      access: "open",
+      licence: "ملكية عامة (Public Domain)",
+      licenceUrl: "https://www.livelingua.com/public/fsi",
+      note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "ar-arabic-without-walls",
+      title: "Arabic Without Walls — UC Davis",
+      lang: "ar", skill: "full", level: "A1", levelRaw: "مستوى الجامعة (وصف الموقع)",
+      source: "جامعة كاليفورنيا ديفيس",
+      url: "https://arabicwithoutwalls.ucdavis.edu/",
+      desc: "مشروع جامعة كاليفورنيا ديفيس لتعليم العربية: منهج كامل ومحتوى الكورس والدروس أونلاين.",
+      meta: ["منهج + محتوى كورس", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "المحتوى مجاني على موقع الجامعة، لكن مفيش ترخيص منشور بيسمح بإعادة نشره هنا."
+    },
+    {
+      id: "ar-aljazeera-learning",
+      title: "تعلّم العربية — الجزيرة",
+      lang: "ar", skill: "full", level: "A1", levelRaw: "مستويات A1 / A2 / B1 / C1 (وصف الموقع)",
+      source: "شبكة الجزيرة الإعلامية",
+      url: "https://learning.aljazeera.net/en/courses",
+      desc: "كورسات عربية مجانية من شبكة الجزيرة، مقسمة بالمستوى من A1 لـ C1، لغير الناطقين بالعربية.",
+      meta: ["فيديو + تمارين", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الكورسات مجانية على موقع الجزيرة، لكن مفيش ترخيص بيسمح بإعادة نشرها هنا."
     }
   ],
 
   suggest: {
     title: "تعرف كورس مجاني ناقص؟",
     lede: "ابعتلنا الكورس، وإحنا نراجع صفحته وترخيصه قبل ما نضيفه.",
+    privacy: "اللي بتكتبه في الفورم بيتبعت لصاحب مسار عن طريق خدمة Web3Forms، وبيستخدم بس لمراجعة الكورس. الموقع مفيش فيه كوكيز ولا تتبّع ولا بيسجّل زيارات.",
     bullets: [
       "لازم يكون مجاني على صفحة صاحبه",
       "بنراجع الترخيص قبل النشر",
@@ -268,8 +590,7 @@ window.MASAR = {
         { label: "الكورسات", href: "#courses" },
         { label: "اللغات", href: "#langs" },
         { label: "إزاي بنصنّف", href: "#legend" },
-        { label: "اقترح كورس", href: "#suggest" },
-        { label: "لوحة التحكم", href: "admin.html" }
+        { label: "اقترح كورس", href: "#suggest" }
       ]
     },
     colContact: { title: "تواصل" },

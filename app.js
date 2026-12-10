@@ -18,7 +18,11 @@
   const LANGS = [
     { id: "en", glyph: "EN", name: "الإنجليزية" },
     { id: "es", glyph: "ES", name: "الإسبانية" },
-    { id: "tr", glyph: "TR", name: "التركية" }
+    { id: "tr", glyph: "TR", name: "التركية" },
+    { id: "fr", glyph: "FR", name: "الفرنسية" },
+    { id: "de", glyph: "DE", name: "الألمانية" },
+    { id: "it", glyph: "IT", name: "الإيطالية" },
+    { id: "ar", glyph: "AR", name: "العربية" }
   ];
   const langName = (id) => (LANGS.find((l) => l.id === id) || {}).name || "";
 
@@ -208,7 +212,11 @@
     // ترتيب الكورسات: اللغة، وبعدين المستوى من A0 لفوق، وغير المحدد آخر حاجة
     courses = courses.slice().sort((x, y) => (langRank(x.lang) - langRank(y.lang)) || (levelRank(x.level || "") - levelRank(y.level || "")));
 
-    const state = { lang: "all", level: "all", access: "all" };
+    const SKILLS = D.skills || { full: "كورس كامل" };
+    const skillOf = (c) => (c.skill && SKILLS[c.skill] ? c.skill : "full");
+    const skillLabel = (id) => SKILLS[id] || "كورس كامل";
+
+    const state = { lang: "all", skill: "all", level: "all" };
 
     const chipRow = (el, label, options, key) => {
       el.innerHTML = `<span class="filters__label">${esc(label)}</span>` + options.map((o) => `
@@ -216,26 +224,27 @@
       `).join("");
     };
 
+    const langIds = LANGS.filter((l) => countByLang(l.id) > 0);
     const levels = LEVELS.concat([""]).filter((l) => courses.some((c) => (c.level || "") === l));
+    const skillIds = Object.keys(SKILLS).filter((k) => courses.some((c) => skillOf(c) === k));
 
     chipRow($("filters-lang"), D.filterLangLabel,
       [{ id: "all", label: "الكل", count: courses.length }].concat(
-        LANGS.filter((l) => countByLang(l.id) > 0).map((l) => ({ id: l.id, label: l.name, count: countByLang(l.id) }))
+        langIds.map((l) => ({ id: l.id, label: l.name, count: countByLang(l.id) }))
       ), "lang");
+    chipRow($("filters-skill"), D.filterSkillLabel,
+      [{ id: "all", label: "الكل", count: courses.length }].concat(
+        skillIds.map((k) => ({ id: k, label: skillLabel(k), count: courses.filter((c) => skillOf(c) === k).length }))
+      ), "skill");
     chipRow($("filters-level"), D.filterLevelLabel,
       [{ id: "all", label: "الكل", count: courses.length }].concat(
         levels.map((l) => ({ id: l, label: levelLabel(l), count: courses.filter((c) => (c.level || "") === l).length }))
       ), "level");
-    chipRow($("filters-access"), D.filterAccessLabel, [
-      { id: "all", label: "الكل", count: courses.length },
-      { id: "open", label: ACCESS.open.label, count: openCount },
-      { id: "link", label: ACCESS.link.label, count: linkCount }
-    ], "access");
 
     const card = (c) => {
       const a = ACCESS[c.access] || ACCESS.link;
       return `
-      <article class="course" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-access="${esc(c.access)}">
+      <article class="course" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}">
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
           <span class="badge ${a.cls}">${esc(a.label)}</span>
@@ -243,7 +252,7 @@
         <h3 class="course__title">
           <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>
         </h3>
-        <p class="course__source">${esc(c.source)}</p>
+        <p class="course__source">${esc(c.source)}<span class="course__skill">${esc(skillLabel(skillOf(c)))}</span></p>
         <p class="course__desc">${esc(c.desc)}</p>
         <ul class="course__specs">${(c.meta || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
         <div class="course__lic">
@@ -260,12 +269,21 @@
       </article>`;
     };
 
-    // كل لغة في مجموعة لوحدها، وجوّه المجموعة الترتيب بالمستوى من A0 لفوق
-    $("courses-grid").innerHTML = LANGS.filter((l) => courses.some((c) => c.lang === l.id)).map((l) => {
+    // كل لغة ليها قسم لوحده، وجوّه القسم الترتيب بالمستوى من A0 لفوق
+    $("courses-grid").innerHTML = langIds.map((l) => {
       const list = courses.filter((c) => c.lang === l.id);
+      const info = (D.langInfo && D.langInfo[l.id]) || "";
+      const ls = skillIds.filter((k) => list.some((c) => skillOf(c) === k));
       return `
-      <section class="lang-group" data-group-lang="${esc(l.id)}">
-        <h3 class="lang-group__t">${esc(l.name)}<span class="lang-group__n">${list.length} كورس</span></h3>
+      <section class="lang-group" id="lang-${esc(l.id)}" data-group-lang="${esc(l.id)}">
+        <div class="lang-group__head">
+          <span class="lang-group__glyph">${esc(l.glyph)}</span>
+          <div class="lang-group__body">
+            <h3 class="lang-group__t">${esc(l.name)}<span class="lang-group__n">${list.length} كورس</span></h3>
+            ${info ? `<p class="lang-group__lede">${esc(info)}</p>` : ""}
+            <p class="lang-group__skills">${ls.map((k) => `<span class="lang-group__skill">${esc(skillLabel(k))}</span>`).join("")}</p>
+          </div>
+        </div>
         <div class="grid grid--courses">${list.map(card).join("")}</div>
       </section>`;
     }).join("");
@@ -274,8 +292,8 @@
       let shown = 0;
       document.querySelectorAll("#courses-grid .course").forEach((el) => {
         const ok = (state.lang === "all" || el.dataset.lang === state.lang)
-          && (state.level === "all" || el.dataset.level === state.level)
-          && (state.access === "all" || el.dataset.access === state.access);
+          && (state.skill === "all" || el.dataset.skill === state.skill)
+          && (state.level === "all" || el.dataset.level === state.level);
         el.hidden = !ok;
         if (ok) shown++;
       });
@@ -300,8 +318,8 @@
       const a = e.target.closest("[data-filter-lang]");
       if (!a) return;
       state.lang = a.dataset.filterLang;
+      state.skill = "all";
       state.level = "all";
-      state.access = "all";
       applyFilters();
     });
 
@@ -323,6 +341,7 @@
       <h2 id="suggest-title">${esc(D.suggest.title)}</h2>
       <p>${esc(D.suggest.lede)}</p>
       <ul class="enroll__list">${D.suggest.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+      ${D.suggest.privacy ? `<p class="hint suggest__privacy">${esc(D.suggest.privacy)}</p>` : ""}
     `;
     $("f-lang").innerHTML = LANGS.map((l) => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join("")
       + `<option value="لغة تانية">لغة تانية</option>`;
