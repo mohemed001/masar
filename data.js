@@ -13,8 +13,8 @@
 const ph = (v) => ({ ph: true, v: String(v) });
 
 window.MASAR = {
-  preview: true,
-  notice: "نسخة تجريبية: الكورسات دي متأكدين منها من صفحات أصحابها يوم 10 ديسمبر 2026، وبيانات التواصل لسه ناقصة. عدّل من data.js أو من لوحة التحكم.",
+  preview: false,
+  notice: "",
 
   brand: { name: "مسار", tagline: "دليل كورسات لغات مجانية" },
 
@@ -273,6 +273,6 @@ window.MASAR = {
       ]
     },
     colContact: { title: "تواصل" },
-    legal: ["مسار © 2026", ph("سياسة الخصوصية"), ph("شروط الاستخدام")]
+    legal: ["مسار © 2026"]
   }
 };

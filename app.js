@@ -358,8 +358,8 @@
             lang: f.lang.value,
             note: f.note.value.trim()
           })
-        }).then((r) => {
-          if (!r.ok) throw new Error(String(r.status));
+        }).then((r) => r.json().catch(() => ({ success: r.ok }))).then((res) => {
+          if (!res || res.success !== true) throw new Error("rejected");
           note.textContent = "وصلنا اقتراحك، شكرًا. هنراجعه قبل ما ينزل على الموقع.";
           f.reset();
         }).catch(() => {
@@ -384,6 +384,16 @@
     }
 
     const C = D.contact;
+    const wNum = String(C.whatsapp || "").trim();
+    const cMail = String(C.email || "").trim();
+    const contactCol = (c) => {
+      const rows = [];
+      if (wNum) rows.push(`<li>واتساب: ${esc(wNum)}</li>`);
+      if (cMail) rows.push(`<li>إيميل: ${esc(cMail)}</li>`);
+      if (!rows.length && SUGGEST_ON) rows.push(`<li><a href="#suggest">ابعت اقتراحك من الفورم</a></li>`);
+      if (!rows.length) return "";
+      return `<div><h3>${esc(D.footer.colContact.title)}</h3><ul>${rows.join("")}</ul></div>`;
+    };
     $("footer-in").innerHTML = `
       <div class="ftr__about">
         <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">
@@ -396,13 +406,7 @@
         <h3>${esc(D.footer.colLinks.title)}</h3>
         <ul>${D.footer.colLinks.items.filter((i) => SUGGEST_ON || i.href !== "#suggest").map((i) => `<li><a href="${esc(i.href)}">${esc(i.label)}</a></li>`).join("")}</ul>
       </div>
-      <div>
-        <h3>${esc(D.footer.colContact.title)}</h3>
-        <ul>
-          <li>واتساب: ${empty(C.whatsapp, "ضيف رقم واتساب")}</li>
-          <li>إيميل: ${empty(C.email, "ضيف إيميل")}</li>
-        </ul>
-      </div>
+      ${contactCol(C)}
     `;
     document.querySelector(".ftr").insertAdjacentHTML("beforeend",
       `<div class="wrap ftr__legal">${D.footer.legal.map((l) => `<span>${val(l)}</span>`).join("")}</div>`);
@@ -428,10 +432,11 @@
     const toggle = $("ph-toggle");
     const setPh = (show) => {
       document.body.classList.toggle("hide-ph", !show);
+      if (!toggle) return;
       toggle.setAttribute("aria-pressed", String(show));
       toggle.textContent = show ? "إخفاء العناصر النائبة" : "إظهار العناصر النائبة";
     };
-    toggle.addEventListener("click", () => setPh(document.body.classList.contains("hide-ph")));
+    if (toggle) toggle.addEventListener("click", () => setPh(document.body.classList.contains("hide-ph")));
     setPh(true);
 
     if (source === "local") {
