@@ -272,7 +272,7 @@
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
-          ${c.taughtIn === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : ""}
+          ${c.taughtIn === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : (c.taughtIn === "ar-dub" ? `<span class="badge badge--dub">شرح مترجم آليًا</span>` : "")}
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>
         <h3 class="course__title">

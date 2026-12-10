@@ -845,5 +845,6 @@ body.hide-ph .sample-tag { display: none; }
 
 /* ---------- v8: الشرح بالعربي ---------- */
 .badge--ar{background:#1f3d7a;color:#fff}
+.badge--dub{background:#6b5b95;color:#fff}
 .toolbar__toggle{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;white-space:nowrap}
 .toolbar__toggle input{width:18px;height:18px;accent-color:var(--clay);cursor:pointer}

@@ -931,12 +931,12 @@ window.MASAR = {
       source: "Mahmoud Khalifa",
       url: "https://www.youtube.com/playlist?list=PLd5gfb34n8F7H2bGmdZdSF8dBp3_KhxNH",
       desc: "٤٠ درس إنجليزي بالعربي من الأساسيات، مرتبين من أول حرف لحد التكوين.",
-      meta: ["قائمة تشغيل يوتيوب", "40 درس", "شرح بالعربي"],
+      meta: ["قائمة تشغيل يوتيوب", "40 درس", "صوت عربي مترجم آليًا"],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي. القناة قافلة التضمين، فاللينك بيفتح القائمة على يوتيوب.",
-      taughtIn: "ar"
+      note: "يوتيوب بيدبلج الصوت للعربي آليًا (مترجم آلي). القناة قافلة التضمين، فاللينك بيفتح القائمة على يوتيوب.",
+      taughtIn: "ar-dub"
     },
     {
       id: "ar-en-egylearn",
@@ -1035,12 +1035,12 @@ window.MASAR = {
       source: "Deutsch mit Mira",
       url: "https://www.youtube.com/playlist?list=PLawKOZJF6P4aFnQ0IZ8DruunUg5PZEflI",
       desc: "كورس ألماني A1 بشرح عربي على ٥٩ درس، من الأبجدية للقواعد والمواقف اليومية.",
-      meta: ["قائمة تشغيل يوتيوب", "59 درس", "شرح بالعربي"],
+      meta: ["قائمة تشغيل يوتيوب", "59 درس", "صوت عربي مترجم آليًا"],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-      taughtIn: "ar",
+      note: "يوتيوب بيدبلج الصوت للعربي آليًا (مترجم آلي)، فممكن النطق ميكونش زي مدرس عربي. الفيديوهات على قناة صاحبها.",
+      taughtIn: "ar-dub",
       yt: "PLawKOZJF6P4aFnQ0IZ8DruunUg5PZEflI"
     },
     {
