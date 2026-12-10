@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="kufi-bold.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="preload" href="sans-regular.ttf" as="font" type="font/ttf" crossorigin />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -91,7 +91,8 @@
       <div class="toolbar">
         <label class="toolbar__search">
           <span class="toolbar__label">دوّر على كورس</span>
-          <input type="search" id="search" placeholder="اسم الكورس أو المصدر أو كلمة في الوصف…" autocomplete="off">
+          <input type="search" id="search" placeholder="اسم الكورس أو المصدر أو كلمة في الوصف…" autocomplete="off" aria-describedby="search-list">
+          <div class="suggest-list" id="search-list" hidden></div>
         </label>
         <label class="toolbar__sort">
           <span class="toolbar__label">الترتيب</span>
@@ -155,7 +156,7 @@
 
 <noscript><div class="wrap"><p class="hint">الصفحة محتاجة JavaScript عشان تظهر. فعّله وأعد تحميل الصفحة.</p></div></noscript>
 
-<script src="data.js?v=6" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="data.js?v=7" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

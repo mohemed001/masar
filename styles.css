@@ -821,3 +821,24 @@ body.hide-ph .sample-tag { display: none; }
 .course__learn-t{font-size:.78rem;font-weight:700;color:var(--clay);margin:0 0 2px}
 .more-wrap{display:flex;justify-content:center;margin:26px 0 0}
 @media(max-width:640px){.toolbar__sort{flex:1 1 100%}}
+
+/* ---------- v7: مشغل يوتيوب، شارة التشغيل، نوع المجانية، نتايج البحث ---------- */
+.badge--play{background:#0f5132;color:#fff}
+.badge--out{background:#e8e3da;color:#5a5347}
+.course__free{display:inline-block;font-size:.78rem;font-weight:700;border-radius:8px;padding:4px 10px;margin:0 0 8px}
+.course__free--full{background:#e3f2e7;color:#1b5e20}
+.course__free--audit{background:#fdf0d5;color:#7a4b00}
+.course__free--limited{background:#fde8e4;color:#8a2b12}
+.player{margin:10px 0 4px}
+.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block;background:#000}
+.player__btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;cursor:pointer;padding:12px;border-radius:12px;border:1px dashed var(--line);background:var(--wash);color:var(--ink)}
+.player__btn:hover{border-color:var(--clay);color:var(--clay)}
+.player__ico{font-size:.9rem}
+.course--hit{outline:3px solid var(--clay);outline-offset:3px;transition:outline-color .3s}
+.toolbar__search{position:relative}
+.suggest-list{position:absolute;top:100%;right:0;left:0;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);margin-top:6px;overflow:hidden}
+.suggest{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer}
+.suggest:last-child{border-bottom:0}
+.suggest:hover{background:var(--wash)}
+.suggest__t{font-weight:700;color:var(--ink)}
+.suggest__s{font-size:.78rem;color:var(--ink-soft)}

@@ -34,6 +34,12 @@
   const levelLabel = (v) => (v ? v : "مش محدد");
   const levelRank = (v) => { const i = LEVELS.indexOf(v); return i === -1 ? LEVELS.length : i; };
   const langRank = (l) => { const i = LANGS.findIndex((x) => x.id === l); return i === -1 ? LANGS.length : i; };
+  const FREE = {
+    full: "مجاني بالكامل",
+    audit: "مجاني للمشاهدة والشهادة بفلوس",
+    limited: "مجاني لفترة محدودة"
+  };
+
   const ACCESS = {
     open: { label: "ينفع نعيد نشره", short: "مفتوح", cls: "badge--open" },
     link: { label: "لينك للمصدر بس", short: "لينك", cls: "badge--link" }
@@ -256,22 +262,24 @@
 
     const durOf = (c) => {
       const m = (c.meta || []).find((x) => /ساعة|ساعات|دقيقة|درس|دروس|صفحة|وحدة|فيديو|حلقة/.test(x));
-      return m || "مدة مش معلنة";
+      return m || "";
     };
 
     const card = (c) => {
       const a = ACCESS[c.access] || ACCESS.link;
       return `
-      <article class="course" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
+      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
+          <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>
         <h3 class="course__title">
           <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>
         </h3>
         <p class="course__source">${esc(c.source)}<span class="course__skill">${esc(skillLabel(skillOf(c)))}</span></p>
-        <p class="course__line"><span>${esc(levelLabel(c.level))}</span><span>${esc(durOf(c))}</span><span>${esc(a.short)}</span></p>
+        <p class="course__line">${[levelLabel(c.level), durOf(c), a.short].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}</p>
+        ${c.freeType ? `<p class="course__free course__free--${esc(c.freeType)}">${esc(FREE[c.freeType] || "")}</p>` : ""}
         <p class="course__learn-t">ماذا هتتعلم</p>
         <p class="course__desc">${esc(c.desc)}</p>
         <ul class="course__specs">${(c.meta || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
@@ -282,6 +290,7 @@
             : `<span>${esc(c.licence || "—")}</span>`}
         </div>
         <p class="course__note">${esc(c.note)}</p>
+        ${c.yt ? `<div class="player" data-yt="${esc(c.yt)}"><button class="player__btn" type="button" data-play="${esc(c.yt)}"><span class="player__ico">▶</span> شغّل الكورس هنا</button></div>` : ""}
         <div class="course__foot">
           <span class="course__levelraw">المستوى على الموقع: ${esc(c.levelRaw || "—")}</span>
           <a class="btn btn--ghost btn--sm" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">افتح الكورس ↗</a>
@@ -349,6 +358,35 @@
 
     paint();
 
+    // مشغل يوتيوب: بيتحمّل جوه الكارت لما الزائر يضغط
+    const mountPlayer = (btn) => {
+      const wrap = btn.closest(".player");
+      const id = btn.dataset.play;
+      if (!wrap || !id || wrap.querySelector("iframe")) return;
+      wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(id)}&rel=0" title="مشغل الكورس" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    };
+    $("courses-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-play]");
+      if (btn) mountPlayer(btn);
+    });
+
+    // نتايج البحث: الضغط بينط على الكارت نفسه
+    const searchList = $("search-list");
+    const jumpTo = (id) => {
+      const el = document.getElementById("course-" + id);
+      if (!el) return;
+      searchList.hidden = true;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("course--hit");
+      setTimeout(() => el.classList.remove("course--hit"), 2200);
+      const btn = el.querySelector("[data-play]");
+      if (btn) mountPlayer(btn);
+    };
+    searchList.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-jump]");
+      if (b) jumpTo(b.dataset.jump);
+    });
+
     document.querySelectorAll(".filters").forEach((row) => {
       row.addEventListener("click", (e) => {
         const b = e.target.closest(".chip");
@@ -362,6 +400,10 @@
       query = e.target.value.trim().toLowerCase();
       pageSize = 12;
       applyFilters();
+      const q = query;
+      const hits = q ? courses.filter((c) => [c.title, c.source, c.desc].join(" ").toLowerCase().indexOf(q) !== -1).slice(0, 6) : [];
+      searchList.innerHTML = hits.map((c) => `<button type="button" class="suggest" data-jump="${esc(c.id)}"><span class="suggest__t">${esc(c.title)}</span><span class="suggest__s">${esc(c.source)} · ${esc(levelLabel(c.level))}${c.yt ? " · بيتشغل هنا" : ""}</span></button>`).join("");
+      searchList.hidden = hits.length === 0;
     });
     $("sort").addEventListener("change", (e) => {
       sortMode = e.target.value;
