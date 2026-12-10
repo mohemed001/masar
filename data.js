@@ -965,14 +965,13 @@ window.MASAR = {
       levelRaw: "تأسيس من الصفر (اسم القائمة)",
       source: "محمد معروف",
       url: "https://www.youtube.com/playlist?list=PLpbxsvWvXj-jg7tdCNywxFpPa_zd6MnbZ",
-      desc: "كورس تأسيس إنجليزي بالعربي: الحروف والأصوات والكلمات الأولى، مناسب للبداية جدًا.",
-      meta: ["قائمة تشغيل يوتيوب", "19 درس", "شرح بالعربي"],
+      desc: "كورس تأسيس إنجليزي: الحروف والأصوات والكلمات الأولى، مناسب للبداية جدًا.",
+      meta: ["قائمة تشغيل يوتيوب", "19 درس" ],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-      taughtIn: "ar",
-      yt: "PLpbxsvWvXj-jg7tdCNywxFpPa_zd6MnbZ"
+      note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+            yt: "PLpbxsvWvXj-jg7tdCNywxFpPa_zd6MnbZ"
     },
     {
       id: "ar-fr-frenchlanguage",
@@ -1001,14 +1000,13 @@ window.MASAR = {
       levelRaw: "A1 (اسم القائمة)",
       source: "Le français avec Nouma",
       url: "https://www.youtube.com/playlist?list=PL8giuXZQOjfYm8pFKk9NXs30bZjNkNyPW",
-      desc: "مستوى A1 فرنسي بشرح عربي، دروس مرتبة بالنطق والقواعد والمحادثة اليومية.",
-      meta: ["قائمة تشغيل يوتيوب", "32 درس", "شرح بالعربي"],
+      desc: "مستوى A1 فرنسي، دروس مرتبة بالنطق والقواعد والمحادثة اليومية.",
+      meta: ["قائمة تشغيل يوتيوب", "32 درس" ],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-      taughtIn: "ar",
-      yt: "PL8giuXZQOjfYm8pFKk9NXs30bZjNkNyPW"
+      note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+            yt: "PL8giuXZQOjfYm8pFKk9NXs30bZjNkNyPW"
     },
     {
       id: "ar-tr-yaparsin",
@@ -1019,14 +1017,13 @@ window.MASAR = {
       levelRaw: "مستوى أول (اسم القائمة)",
       source: "YAPARSIN",
       url: "https://www.youtube.com/playlist?list=PLhGsy5f_c71DB156kUr5_i0O1gKwZJHS-",
-      desc: "كورس تركي للمبتدئين بشرح عربي، ٢٨ درس من الحروف والقواعد الأساسية.",
-      meta: ["قائمة تشغيل يوتيوب", "28 درس", "شرح بالعربي"],
+      desc: "كورس تركي للمبتدئين، ٢٨ درس من الحروف والقواعد الأساسية.",
+      meta: ["قائمة تشغيل يوتيوب", "28 درس" ],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-      taughtIn: "ar",
-      yt: "PLhGsy5f_c71DB156kUr5_i0O1gKwZJHS-"
+      note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+            yt: "PLhGsy5f_c71DB156kUr5_i0O1gKwZJHS-"
     },
     {
       id: "ar-de-mira-a1",
@@ -1055,14 +1052,13 @@ window.MASAR = {
       levelRaw: "A1.1 (اسم القائمة)",
       source: "Germantoon",
       url: "https://www.youtube.com/playlist?list=PL_Lje8xtkLIrDBN78pbFG5r1xFOIHXIBj",
-      desc: "الجزء الأول من منهج A1 بشرح عربي: قواعد ونطق وتمارين بالتدريج.",
-      meta: ["قائمة تشغيل يوتيوب", "33 درس", "شرح بالعربي"],
+      desc: "الجزء الأول من منهج A1: قواعد ونطق وتمارين بالتدريج.",
+      meta: ["قائمة تشغيل يوتيوب", "33 درس" ],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-      taughtIn: "ar",
-      yt: "PL_Lje8xtkLIrDBN78pbFG5r1xFOIHXIBj"
+      note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+            yt: "PL_Lje8xtkLIrDBN78pbFG5r1xFOIHXIBj"
     },
     {
       id: "ar-it-ommohamed",
@@ -1073,14 +1069,13 @@ window.MASAR = {
       levelRaw: "من الصفر (اسم القائمة)",
       source: "تعلم الإيطالية مع أم محمد",
       url: "https://www.youtube.com/playlist?list=PLnqvmshXuemMV_ZXEYwq78GDPvgrKe4Z_",
-      desc: "سلسلة إيطالي للمبتدئين بشرح عربي: نطق وقواعد وجمل من الحياة اليومية.",
-      meta: ["قائمة تشغيل يوتيوب", "24 درس", "شرح بالعربي"],
+      desc: "سلسلة إيطالي للمبتدئين: نطق وقواعد وجمل من الحياة اليومية.",
+      meta: ["قائمة تشغيل يوتيوب", "24 درس" ],
       access: "link",
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
-      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-      taughtIn: "ar",
-      yt: "PLnqvmshXuemMV_ZXEYwq78GDPvgrKe4Z_"
+      note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+            yt: "PLnqvmshXuemMV_ZXEYwq78GDPvgrKe4Z_"
     },
     {
       id: "ar-es-alfa",
