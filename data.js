@@ -1094,6 +1094,19 @@ window.MASAR = {
       note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
       taughtIn: "ar",
       yt: "PLnYrWygAt9ZpJRlIlVHOWXsujZRYKB6PV"
+    },
+    {
+      id: "de-dw-deutschtrainer",
+      title: "Deutschtrainer — مفردات ألمانية A1–A2",
+      lang: "de", skill: "vocab", level: "A1", levelRaw: "A1–A2 (وصف الكورس)",
+      source: "DW Learn German",
+      url: "https://learngerman.dw.com/en/deutschtrainer/c-56705009",
+      desc: "١٠٠ درس مفردات ألمانية للحياة اليومية بالنطق، من تقديم DW، مرتبة بالدرس من ١ لـ ١٠٠.",
+      meta: ["100 درس", "فيديو + صوت + نص", "شرح إنجليزي/ألماني"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الشرح بالإنجليزي والألماني مش بالعربي. صفحات الدروس بتفتح من غير تسجيل."
     }
   ],
 
