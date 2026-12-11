@@ -857,6 +857,24 @@ window.MASAR = {
       yt: "PLWXso7v6nBWstedGsFnY3Ndkiqnmqp5vJ"
     },
     {
+      id: "ar-en-zamerican-l1",
+      title: "ZAmericanEnglish — كورس إنجليزي كامل من الصفر (المستوى الأول)",
+      lang: "en",
+      skill: "full",
+      level: "A1",
+      levelRaw: "المستوى الأول (اسم القائمة)",
+      source: "ZAmericanEnglish",
+      url: "https://www.youtube.com/playlist?list=PLp22-4PivYmIFAnru_L7fnMhSV5YffLTZ",
+      desc: "٢٥ حلقة مرتّبة من الحلقة ١ لـ ٢٥: كلمات وقواعد ونطق بشرح عربي، والجملة بتتكتب بالإنجليزي وتحتها معناها بالعربي.",
+      meta: ["قائمة تشغيل يوتيوب", "25 درس", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar",
+      yt: "PLp22-4PivYmIFAnru_L7fnMhSV5YffLTZ"
+    },
+    {
       id: "ar-en-khalifa-40",
       title: "كورس إنجليزي كامل من البداية — 40 درس",
       lang: "en",
