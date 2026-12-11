@@ -267,7 +267,7 @@ window.MASAR = {
       id: "tr-yunus-emre",
       medium: "en",
       title: "Learn Turkish — Yunus Emre Institute",
-      lang: "tr", skill: "full", level: "", levelRaw: "مستويات مختلفة على الموقع",
+      lang: "tr", skill: "full", level: "", levelRaw: "المصدر مش بيحدد مستوى CEFR (الموقع بيقول مستويات مختلفة)",
       source: "Yunus Emre Institute (تركيا)",
       url: "https://turkce.yee.org.tr/en/",
       desc: "بوابة تعليم تركي مجانية من المعهد الثقافي التركي، فيها فيديوهات وكورسات أونلاين بمستويات.",
@@ -281,7 +281,7 @@ window.MASAR = {
       id: "tr-yasar-university",
       medium: "en",
       title: "Learning Turkish — جامعة Yaşar",
-      lang: "tr", skill: "full", level: "", levelRaw: "وحدات (Modules) من غير تحديد CEFR",
+      lang: "tr", skill: "full", level: "", levelRaw: "المصدر مش بيحدد مستوى CEFR (وحدات من غير تحديد)",
       source: "Yaşar University",
       url: "https://turkish.yasar.edu.tr/?l=en",
       desc: "منصة تعليم تركي مجانية من جامعة تركية: فيديوهات محاضرات، ومسلسلات قصيرة، وألعاب، وترجمة عربية متاحة للفيديوهات.",
@@ -360,6 +360,20 @@ window.MASAR = {
       licence: "ملكية عامة (Public Domain)",
       licenceUrl: "https://www.livelingua.com/public/fsi",
       note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
+    },
+    {
+      id: "fr-openlearn-intermediate-holiday-plans",
+      medium: "en",
+      title: "Intermediate French: Holiday plans",
+      lang: "fr", skill: "full", level: "B1", levelRaw: "Level 2: Intermediate (OpenLearn)",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/french/intermediate-french-holiday-plans/content-section-0",
+      desc: "كورس فرنسي متوسط (٢٠ ساعة) عن الإجازات والسفر: فيديو وصوت فرنسي أصلي وتمارين كتابة ومحادثة، بشرح وإرشادات بالإنجليزي وثلاث وحدات وآخر الكورس مراجعة.",
+      meta: ["٢٠ ساعة", "فيديو + صوت", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض الصور والمواد من طرف ثالث مستثناة من الترخيص."
     },
     {
       id: "fr-openlearn-getting-started-french-1",
@@ -501,6 +515,20 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الكورس مجاني على موقع DW، لكن مفيش ترخيص بيسمح بإعادة نشره هنا. ده الجزء B1 من كورس Deutsch – warum nicht?."
+    },
+    {
+      id: "it-openlearn-intermediate-describing-people",
+      medium: "en",
+      title: "Intermediate Italian: describing people",
+      lang: "it", skill: "full", level: "B1", levelRaw: "Level 2: Intermediate (OpenLearn)",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/intermediate-italian-describing-people/content-section-0",
+      desc: "كورس إيطالي متوسط (٨ ساعات) عن وصف الناس: وصف الشكل والشخصية بمواد صوتية إيطالية وتمارين، بشرح وإرشادات بالإنجليزي.",
+      meta: ["٨ ساعات", "صوت + تمارين", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض المواد من طرف ثالث مستثناة من الترخيص."
     },
     {
       id: "it-openlearn-getting-started-italian-1",
