@@ -162,19 +162,6 @@ window.MASAR = {
       note: "النص والصوت والفيديو من إنتاج VOA ملكية عامة بشرط ذكر المصدر، لكن أي مواد طرف ثالث داخل الصفحة مش ملكية عامة."
     },
     {
-      id: "en-bbc-learning-english",
-      title: "BBC Learning English",
-      lang: "en", skill: "full", level: "", levelRaw: "بتختار المستوى من الصفحة",
-      source: "BBC Learning English",
-      url: "https://www.bbc.co.uk/learningenglish/",
-      desc: "دروس ومقاطع وقصص إخبارية مبسطة، والصفحة بتقسّمها حسب المستوى اللي تختاره.",
-      meta: ["دروس مستمرة", "فيديو وصوت"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "مواد BBC متاحة للاستخدام الشخصي على موقعها، ومش مسموح بنسخها ونشرها في مكان تاني."
-    },
-    {
       id: "es-openlearn-getting-started-spanish-1",
       title: "Getting started with Spanish 1",
       lang: "es", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
@@ -604,19 +591,6 @@ window.MASAR = {
       note: "الشرح والتمارين مجانية على الموقع، ومفيش ترخيص لإعادة النشر."
     },
     {
-      id: "en-cambridge-free-resources",
-      title: "Cambridge English — موارد مجانية",
-      lang: "en", skill: "exams", level: "", levelRaw: "من A1 لـ C2 (وصف الموقع)",
-      source: "Cambridge English",
-      url: "https://www.cambridgeenglish.org/learning-english/free-resources/",
-      desc: "أوراق تدريب وتمارين أونلاين مجانية من Cambridge لامتحانات زي A2 Key وB1 Preliminary.",
-      meta: ["أوراق تدريب + تمارين"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "المواد مجانية على موقع Cambridge، ومفيش ترخيص بيسمح بإعادة نشرها هنا."
-    },
-    {
       id: "es-grammar-in-context",
       title: "Spanish Grammar in Context",
       lang: "es", skill: "grammar", level: "A2", levelRaw: "مرجع قواعد (وصف الموقع)",
@@ -641,19 +615,6 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الحلقات المجانية متاحة على موقعهم، ومفيش ترخيص لإعادة نشرها."
-    },
-    {
-      id: "es-dele",
-      title: "DELE — معهد ثيربانتس",
-      lang: "es", skill: "exams", level: "", levelRaw: "من A1 لـ C2 (امتحانات رسمية)",
-      source: "Instituto Cervantes",
-      url: "https://examenes.cervantes.es/en/dele",
-      desc: "معلومات امتحانات DELE الرسمية: المواعيد، المستويات، ونماذج الامتحانات.",
-      meta: ["امتحان رسمي + نماذج"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "الموقع الرسمي للامتحان، ومفيش ترخيص لإعادة نشر موادهم."
     },
     {
       id: "fr-tex-grammar",
@@ -721,32 +682,6 @@ window.MASAR = {
       note: "الصفحة مفيهاش نص ترخيص واضح، فبنوصّل لها باللينك بس."
     },
     {
-      id: "de-goethe-exams",
-      title: "Goethe-Zertifikat — امتحانات",
-      lang: "de", skill: "exams", level: "", levelRaw: "من A1 لـ C2 (امتحانات رسمية)",
-      source: "Goethe-Institut",
-      url: "https://www.goethe.de/en/spr/prf.html",
-      desc: "امتحانات Goethe الرسمية من A1 لـ C2، مع نماذج تدريب ومعلومات التسجيل.",
-      meta: ["امتحان رسمي + نماذج"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "الموقع الرسمي للامتحان، ومفيش ترخيص لإعادة نشر موادهم."
-    },
-    {
-      id: "it-cils",
-      title: "CILS — امتحانات إيطالية",
-      lang: "it", skill: "exams", level: "", levelRaw: "من A1 لـ C2 (امتحانات رسمية)",
-      source: "جامعة سيينا للأجانب",
-      url: "https://cils.unistrasi.it/",
-      desc: "امتحانات CILS الإيطالية الرسمية: المستويات والمواعيد والنماذج.",
-      meta: ["امتحان رسمي"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "الموقع الرسمي للامتحان، ومفيش ترخيص لإعادة نشر موادهم."
-    },
-    {
       id: "es-reading-in-spanish",
       title: "Reading in Spanish",
       lang: "es", skill: "reading", level: "A2", levelRaw: "نصوص بالمستوى (وصف الموقع)",
@@ -771,19 +706,6 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "قسم القراءة مجاني، ومفيش ترخيص لإعادة نشر النصوص."
-    },
-    {
-      id: "fr-delf-samples",
-      title: "نماذج امتحانات DELF/DALF",
-      lang: "fr", skill: "exams", level: "", levelRaw: "من A1 لـ C2 (امتحانات رسمية)",
-      source: "السفارة الفرنسية في كندا (CIEP)",
-      url: "https://delf-dalf.ambafrance-ca.org/sample-subjects",
-      desc: "نماذج امتحانات DELF وDALF الرسمية لكل المستويات، منشورة على موقع السفارة الفرنسية.",
-      meta: ["نماذج رسمية"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "الموقع الرسمي، ومفيش ترخيص لإعادة نشر النماذج."
     },
     {
       id: "es-proficiency-exercises",
