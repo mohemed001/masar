@@ -1099,24 +1099,6 @@ window.MASAR = {
       yt: "PLawKOZJF6P4aFnQ0IZ8DruunUg5PZEflI"
     },
     {
-      id: "ar-de-germantoon",
-      medium: "",
-      title: "كورس الألمانية للمبتدئين A1.1",
-      lang: "de",
-      skill: "full",
-      level: "A1",
-      levelRaw: "A1.1 (اسم القائمة)",
-      source: "Germantoon",
-      url: "https://www.youtube.com/playlist?list=PL_Lje8xtkLIrDBN78pbFG5r1xFOIHXIBj",
-      desc: "الجزء الأول من منهج A1: قواعد ونطق وتمارين بالتدريج.",
-      meta: ["قائمة تشغيل يوتيوب", "33 درس" ],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
-            yt: "PL_Lje8xtkLIrDBN78pbFG5r1xFOIHXIBj"
-    },
-    {
       id: "en-it-italymadeeasy",
       medium: "en",
       title: "Beginner Italian Course — Italy Made Easy",
@@ -1136,7 +1118,7 @@ window.MASAR = {
     },
     {
       id: "ar-it-ommohamed",
-      medium: "",
+      medium: "ar",
       title: "تعلم الإيطالية للمبتدئين من الصفر",
       lang: "it",
       skill: "full",
@@ -1150,6 +1132,7 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar",
             yt: "PLnqvmshXuemMV_ZXEYwq78GDPvgrKe4Z_"
     },
     {
