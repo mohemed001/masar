@@ -475,23 +475,9 @@ window.MASAR = {
       note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
     },
     {
-      id: "de-dw-learn-german",
-      medium: "en",
-      title: "Learn German — Deutsche Welle",
-      lang: "de", skill: "full", level: "A1", levelRaw: "مستويات من A1 لـ B2 (وصف الموقع)",
-      source: "Deutsche Welle",
-      url: "https://learngerman.dw.com/en/overview",
-      desc: "كورسات ألمانية مجانية من Deutsche Welle بمستويات من A1 لـ B2، فيديو وتمارين وصوت.",
-      meta: ["فيديو + تمارين", "بدون تسجيل"],
-      access: "link",
-      licence: "بدون ترخيص يسمح بإعادة النشر",
-      licenceUrl: "",
-      note: "كورسات DW مجانية على موقعهم، لكن مفيش ترخيص بيسمح بإعادة نشرها هنا."
-    },
-    {
       id: "de-dw-why-not-3",
       medium: "en",
-      title: "Deutsch – warum nicht? — Series 3",
+      title: "Deutsch – warum nicht? — Series 3 (B1)",
       lang: "de", skill: "full", level: "B1", levelRaw: "Series 3 من A1–B1 (DW + Goethe-Institut)",
       source: "Deutsche Welle + Goethe-Institut",
       url: "https://learngerman.dw.com/en/a1-a2-b1-deutsch-warum-nicht/a-15675417",
