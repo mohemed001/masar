@@ -1049,6 +1049,24 @@ window.MASAR = {
       yt: "PLnYrWygAt9ZpJRlIlVHOWXsujZRYKB6PV"
     },
     {
+      id: "ar-es-sahl-a1",
+      title: "إسباني سهل — كورس إسباني من الصفر (A1)",
+      lang: "es",
+      skill: "full",
+      level: "A1",
+      levelRaw: "مستوى A1 (اسم القائمة)",
+      source: "إسباني سهل",
+      url: "https://www.youtube.com/playlist?list=PL4rXUdUOqwFTMilPOaGS7O4-pUghO-Yzs",
+      desc: "٤٣ فيديو بشرح عربي، الدروس مرقّمة من ١ لـ ٣٩: الحروف والنطق، التحيات، الأرقام، المطعم، الملابس والألوان، التسوّق، ووسائل النقل.",
+      meta: ["قائمة تشغيل يوتيوب", "43 فيديو", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar",
+      yt: "PL4rXUdUOqwFTMilPOaGS7O4-pUghO-Yzs"
+    },
+    {
       id: "de-dw-deutschtrainer",
       title: "Deutschtrainer — مفردات ألمانية A1–A2",
       lang: "de", skill: "vocab", level: "A1", levelRaw: "A1–A2 (وصف الكورس)",
