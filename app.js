@@ -269,7 +269,7 @@
         levels.map((l) => ({ id: l, label: levelLabel(l), count: courses.filter((c) => (c.level || "") === l).length }))
       ), "level");
 
-    const MEDIUM_LABEL = { ar: "شرح بالعربي", en: "شرح بالإنجليزي", fr: "شرح بالفرنسية", es: "شرح بالإسبانية", dub: "شرح مترجم آليًا" };
+    const MEDIUM_LABEL = { ar: "شرح بالعربي", en: "شرح بالإنجليزي", fr: "شرح بالفرنسية", es: "شرح بالإسبانية", de: "شرح بالألمانية", dub: "شرح مترجم آليًا" };
     const mediumIds = Object.keys(MEDIUM_LABEL).filter((m) => courses.some((c) => (c.medium || "") === m));
     chipRow($("filters-medium"), D.filterMediumLabel || "لغة الشرح",
       [{ id: "all", label: "الكل", count: courses.length }].concat(
@@ -288,7 +288,7 @@
         <div class="course__top">
           <span class="lvl" title="${levelStated(c) ? "" : "مستوى تقديري: المصدر مش بيحدد CEFR"}">${esc(levelShown(c))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
-          ${(() => { const mb = { ar: ["شرح بالعربي", "badge--ar"], en: ["شرح بالإنجليزي", "badge--en"], dub: ["شرح مترجم آليًا", "badge--dub"], fr: ["شرح بالفرنسية", "badge--other"], es: ["شرح بالإسبانية", "badge--other"] }[c.medium] || ["لغة الشرح مش متأكدين", "badge--unknown"]; return `<span class="badge ${mb[1]}">${mb[0]}</span>`; })()}
+          ${(() => { const mb = { ar: ["شرح بالعربي", "badge--ar"], en: ["شرح بالإنجليزي", "badge--en"], dub: ["شرح مترجم آليًا", "badge--dub"], fr: ["شرح بالفرنسية", "badge--other"], es: ["شرح بالإسبانية", "badge--other"], de: ["شرح بالألمانية", "badge--other"] }[c.medium] || ["لغة الشرح مش متأكدين", "badge--unknown"]; return `<span class="badge ${mb[1]}">${mb[0]}</span>`; })()}
           ${c.practice ? `<span class="badge badge--practice">مكتبة تدريب — مش كورس</span>` : ""}
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>

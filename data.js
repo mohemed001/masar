@@ -517,6 +517,20 @@ window.MASAR = {
       note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
     },
     {
+      id: "de-dw-ticket-berlin",
+      medium: "de",
+      title: "Ticket nach Berlin — DW (B2)",
+      lang: "de", skill: "full", level: "B2", levelRaw: "B2 (تصنيف DW)",
+      source: "Deutsche Welle",
+      url: "https://learngerman.dw.com/de/ticket-nach-berlin/c-55320903",
+      desc: "سلسلة DW لمستوى B2: ١٩ حلقة مرقّمة بالترتيب، كل حلقة عن مدينة ألمانية ومعاها موضوع كلامي (الطقس، السكن، الطبخ، الفن)، فيديو وتمارين. الشرح بالألماني.",
+      meta: ["١٩ حلقة مرقّمة", "فيديو + تمارين", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "المحتوى مجاني على موقع DW، ومفيش ترخيص بيسمح بإعادة نشره هنا. السلسلة كلها بالألماني."
+    },
+    {
       id: "de-dw-why-not-3",
       medium: "en",
       title: "Deutsch – warum nicht? — Series 3 (B1)",
