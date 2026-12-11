@@ -36,6 +36,7 @@ window.MASAR = {
   filterLangLabel: "اللغة",
   filterSkillLabel: "نوع التعلم",
   filterLevelLabel: "المستوى",
+  filterMediumLabel: "لغة الشرح",
   langInfo: {
     en: "من Everyday English للجامعة المفتوحة لكورسات VOA وBBC.",
     es: "OpenLearn وFSI وMIT ومنهج Trayectos المفتوح.",
@@ -105,6 +106,7 @@ window.MASAR = {
 
   filterLangLabel: "اللغة",
   filterLevelLabel: "المستوى",
+  filterMediumLabel: "لغة الشرح",
   filterAccessLabel: "الترخيص",
   emptyText: "مفيش كورسات بالفلتر ده. جرّب فلتر تاني.",
 
@@ -137,6 +139,7 @@ window.MASAR = {
   courses: [
     {
       id: "en-openlearn-everyday-english-1",
+      medium: "en",
       title: "إنجليزي وظيفي — Everyday English 1",
       lang: "en", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -150,6 +153,7 @@ window.MASAR = {
     },
     {
       id: "en-voa-lets-learn-english-1",
+      medium: "en",
       title: "Let's Learn English — Level 1",
       lang: "en", skill: "full", level: "A1", levelRaw: "كورس للمبتدئين (وصف الموقع)",
       source: "VOA Learning English — صوت أمريكا",
@@ -163,6 +167,7 @@ window.MASAR = {
     },
     {
       id: "es-openlearn-getting-started-spanish-1",
+      medium: "en",
       title: "Getting started with Spanish 1",
       lang: "es", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -176,6 +181,7 @@ window.MASAR = {
     },
     {
       id: "es-fsi-spanish-basic-1",
+      medium: "en",
       title: "FSI Spanish Basic Course — Volume 1",
       lang: "es", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "Live Lingua — كورسات FSI",
@@ -189,6 +195,7 @@ window.MASAR = {
     },
     {
       id: "es-mit-spanish-1",
+      medium: "en",
       title: "MIT Spanish I",
       lang: "es", skill: "full", level: "A2", levelRaw: "Level: Undergraduate",
       source: "MIT OpenCourseWare",
@@ -202,6 +209,7 @@ window.MASAR = {
     },
     {
       id: "es-trayectos",
+      medium: "en",
       title: "Trayectos — إسباني للمبتدئين",
       lang: "es", skill: "full", level: "A1", levelRaw: "Novice learners (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
@@ -215,6 +223,7 @@ window.MASAR = {
     },
     {
       id: "tr-merhaba-coerll",
+      medium: "en",
       title: "Her Şey Bir Merhaba ile Başlar — تركي",
       lang: "tr", skill: "full", level: "B1", levelRaw: "Intermediate → Advanced (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
@@ -228,6 +237,7 @@ window.MASAR = {
     },
     {
       id: "tr-fsi-turkish-basic-1",
+      medium: "en",
       title: "FSI Turkish Basic Course — Volume 1",
       lang: "tr", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "Live Lingua — كورسات FSI",
@@ -241,6 +251,7 @@ window.MASAR = {
     },
     {
       id: "tr-yunus-emre",
+      medium: "en",
       title: "Learn Turkish — Yunus Emre Institute",
       lang: "tr", skill: "full", level: "", levelRaw: "مستويات مختلفة على الموقع",
       source: "Yunus Emre Institute (تركيا)",
@@ -254,6 +265,7 @@ window.MASAR = {
     },
     {
       id: "tr-yasar-university",
+      medium: "en",
       title: "Learning Turkish — جامعة Yaşar",
       lang: "tr", skill: "full", level: "", levelRaw: "وحدات (Modules) من غير تحديد CEFR",
       source: "Yaşar University",
@@ -267,6 +279,7 @@ window.MASAR = {
     },
     {
       id: "en-openlearn-everyday-english-2",
+      medium: "en",
       title: "إنجليزي وظيفي — Everyday English 2",
       lang: "en", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -280,6 +293,7 @@ window.MASAR = {
     },
     {
       id: "en-voa-lets-learn-english-2",
+      medium: "en",
       title: "Let's Learn English — Level 2",
       lang: "en", skill: "full", level: "A2", levelRaw: "كورس المستوى التاني (وصف الموقع)",
       source: "VOA Learning English — صوت أمريكا",
@@ -293,6 +307,7 @@ window.MASAR = {
     },
     {
       id: "es-openlearn-getting-started-spanish-2",
+      medium: "en",
       title: "Getting started with Spanish 2",
       lang: "es", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -306,6 +321,7 @@ window.MASAR = {
     },
     {
       id: "es-fsi-spanish-basic-2",
+      medium: "en",
       title: "FSI Spanish Basic Course — Volume 2",
       lang: "es", skill: "full", level: "A2", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -319,6 +335,7 @@ window.MASAR = {
     },
     {
       id: "tr-fsi-turkish-basic-2",
+      medium: "en",
       title: "FSI Turkish Basic Course — Volume 2",
       lang: "tr", skill: "full", level: "A2", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -332,6 +349,7 @@ window.MASAR = {
     },
     {
       id: "fr-openlearn-getting-started-french-1",
+      medium: "en",
       title: "Getting started with French 1",
       lang: "fr", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -345,6 +363,7 @@ window.MASAR = {
     },
     {
       id: "fr-openlearn-getting-started-french-2",
+      medium: "en",
       title: "Getting started with French 2",
       lang: "fr", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -358,6 +377,7 @@ window.MASAR = {
     },
     {
       id: "fr-mit-french-1",
+      medium: "en",
       title: "French I — MIT OpenCourseWare",
       lang: "fr", skill: "full", level: "A1", levelRaw: "Level: Undergraduate",
       source: "MIT OpenCourseWare",
@@ -371,6 +391,7 @@ window.MASAR = {
     },
     {
       id: "fr-fsi-french-basic-1",
+      medium: "en",
       title: "FSI French Basic Course — Volume 1",
       lang: "fr", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -384,6 +405,7 @@ window.MASAR = {
     },
     {
       id: "fr-tv5monde-apprendre",
+      medium: "fr",
       practice: true,
       title: "Apprendre le français — TV5MONDE",
       lang: "fr", skill: "listening", level: "A1", levelRaw: "مستويات من A1 لفوق (وصف الموقع)",
@@ -398,6 +420,7 @@ window.MASAR = {
     },
     {
       id: "de-openlearn-getting-started-german-1",
+      medium: "en",
       title: "Getting started with German 1",
       lang: "de", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -411,6 +434,7 @@ window.MASAR = {
     },
     {
       id: "de-openlearn-getting-started-german-2",
+      medium: "en",
       title: "Getting started with German 2",
       lang: "de", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -424,6 +448,7 @@ window.MASAR = {
     },
     {
       id: "de-mit-german-1",
+      medium: "en",
       title: "German I — MIT OpenCourseWare",
       lang: "de", skill: "full", level: "A1", levelRaw: "Level: Undergraduate",
       source: "MIT OpenCourseWare",
@@ -437,6 +462,7 @@ window.MASAR = {
     },
     {
       id: "de-fsi-german-basic-1",
+      medium: "en",
       title: "FSI German Basic Course — Volume 1",
       lang: "de", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -450,6 +476,7 @@ window.MASAR = {
     },
     {
       id: "de-dw-learn-german",
+      medium: "en",
       title: "Learn German — Deutsche Welle",
       lang: "de", skill: "full", level: "A1", levelRaw: "مستويات من A1 لـ B2 (وصف الموقع)",
       source: "Deutsche Welle",
@@ -463,6 +490,7 @@ window.MASAR = {
     },
     {
       id: "it-openlearn-getting-started-italian-1",
+      medium: "en",
       title: "Getting started with Italian 1",
       lang: "it", skill: "full", level: "A0", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -476,6 +504,7 @@ window.MASAR = {
     },
     {
       id: "it-openlearn-getting-started-italian-2",
+      medium: "en",
       title: "Getting started with Italian 2",
       lang: "it", skill: "full", level: "A1", levelRaw: "Level 1: Introductory",
       source: "OpenLearn — الجامعة المفتوحة (UK)",
@@ -489,6 +518,7 @@ window.MASAR = {
     },
     {
       id: "it-mit-speak-italian",
+      medium: "en",
       title: "Speak Italian With Your Mouth Full — MIT",
       lang: "it", skill: "speaking", level: "A1", levelRaw: "Level: Undergraduate",
       source: "MIT OpenCourseWare",
@@ -502,6 +532,7 @@ window.MASAR = {
     },
     {
       id: "it-fsi-italian-fast-1",
+      medium: "en",
       title: "FSI Italian FAST Course — Volume 1",
       lang: "it", skill: "full", level: "A1", levelRaw: "FAST Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -515,6 +546,7 @@ window.MASAR = {
     },
     {
       id: "it-fsi-italian-fast-2",
+      medium: "en",
       title: "FSI Italian FAST Course — Volume 2",
       lang: "it", skill: "full", level: "A2", levelRaw: "FAST Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -528,6 +560,7 @@ window.MASAR = {
     },
     {
       id: "ar-fsi-saudi-arabic",
+      medium: "ar",
       title: "FSI Saudi Arabian Arabic (Hijazi)",
       lang: "ar", skill: "full", level: "A1", levelRaw: "Basic Course (اسم الدورة عند FSI)",
       source: "FSI عبر Live Lingua — وزارة الخارجية الأمريكية",
@@ -541,6 +574,7 @@ window.MASAR = {
     },
     {
       id: "ar-arabic-without-walls",
+      medium: "ar",
       title: "Arabic Without Walls — UC Davis",
       lang: "ar", skill: "full", level: "A1", levelRaw: "مستوى الجامعة (وصف الموقع)",
       source: "جامعة كاليفورنيا ديفيس",
@@ -554,6 +588,7 @@ window.MASAR = {
     },
     {
       id: "ar-aljazeera-learning",
+      medium: "ar",
       title: "تعلّم العربية — الجزيرة",
       lang: "ar", skill: "full", level: "A1", levelRaw: "مستويات A1 / A2 / B1 / C1 (وصف الموقع)",
       source: "شبكة الجزيرة الإعلامية",
@@ -567,6 +602,7 @@ window.MASAR = {
     },
     {
       id: "en-breaking-news-english",
+      medium: "en",
       practice: true,
       title: "Breaking News English",
       lang: "en", skill: "reading", level: "A2", levelRaw: "دروس بمستويات متعددة (وصف الموقع)",
@@ -581,6 +617,7 @@ window.MASAR = {
     },
     {
       id: "en-perfect-english-grammar",
+      medium: "en",
       practice: true,
       title: "Perfect English Grammar",
       lang: "en", skill: "grammar", level: "A1", levelRaw: "من المبتدئ للمتقدم (وصف الموقع)",
@@ -595,6 +632,7 @@ window.MASAR = {
     },
     {
       id: "es-grammar-in-context",
+      medium: "en",
       practice: true,
       title: "Spanish Grammar in Context",
       lang: "es", skill: "grammar", level: "A2", levelRaw: "مرجع قواعد (وصف الموقع)",
@@ -609,6 +647,7 @@ window.MASAR = {
     },
     {
       id: "es-notes-in-spanish",
+      medium: "en",
       practice: true,
       title: "Notes in Spanish",
       lang: "es", skill: "listening", level: "A2", levelRaw: "مستويات من المبتدئ للمتقدم (وصف الموقع)",
@@ -623,6 +662,7 @@ window.MASAR = {
     },
     {
       id: "fr-tex-grammar",
+      medium: "en",
       practice: true,
       title: "Tex's French Grammar",
       lang: "fr", skill: "grammar", level: "A1", levelRaw: "مرجع قواعد (وصف الموقع)",
@@ -637,6 +677,7 @@ window.MASAR = {
     },
     {
       id: "fr-rfi-facile",
+      medium: "fr",
       practice: true,
       title: "Le français facile avec RFI",
       lang: "fr", skill: "listening", level: "A1", levelRaw: "أخبار مبسطة (وصف الموقع)",
@@ -651,6 +692,7 @@ window.MASAR = {
     },
     {
       id: "fr-1jour1actu",
+      medium: "fr",
       practice: true,
       title: "1jour1actu",
       lang: "fr", skill: "reading", level: "A2", levelRaw: "أخبار للمبتدئين (وصف الموقع)",
@@ -665,6 +707,7 @@ window.MASAR = {
     },
     {
       id: "fr-bonjour-de-france",
+      medium: "fr",
       practice: true,
       title: "Bonjour de France",
       lang: "fr", skill: "grammar", level: "A1", levelRaw: "دروس وتمارين بالمستوى (وصف الموقع)",
@@ -679,6 +722,7 @@ window.MASAR = {
     },
     {
       id: "de-grimm-grammar",
+      medium: "en",
       practice: true,
       title: "Grimm Grammar",
       lang: "de", skill: "grammar", level: "A1", levelRaw: "مرجع قواعد (وصف الموقع)",
@@ -693,6 +737,7 @@ window.MASAR = {
     },
     {
       id: "es-reading-in-spanish",
+      medium: "en",
       practice: true,
       title: "Reading in Spanish",
       lang: "es", skill: "reading", level: "A2", levelRaw: "نصوص بالمستوى (وصف الموقع)",
@@ -707,6 +752,7 @@ window.MASAR = {
     },
     {
       id: "es-kwiziq-reading",
+      medium: "en",
       practice: true,
       title: "Kwiziq — Spanish Reading Practice",
       lang: "es", skill: "reading", level: "A1", levelRaw: "من المبتدئ لفوق (وصف الموقع)",
@@ -721,6 +767,7 @@ window.MASAR = {
     },
     {
       id: "es-proficiency-exercises",
+      medium: "en",
       practice: true,
       title: "Spanish Proficiency Exercises",
       lang: "es", skill: "speaking", level: "A2", levelRaw: "مستويات من المبتدئ للمتقدم (وصف الموقع)",
@@ -735,6 +782,7 @@ window.MASAR = {
     },
     {
       id: "yt-voa-level1",
+      medium: "en",
       title: "VOA Learning English — Level 1",
       lang: "en",
       skill: "full",
@@ -753,6 +801,7 @@ window.MASAR = {
     },
     {
       id: "yt-nicos-weg",
+      medium: "en",
       title: "Nicos Weg — Deutsch lernen (A1, A2, B1)",
       lang: "de",
       skill: "full",
@@ -771,6 +820,7 @@ window.MASAR = {
     },
     {
       id: "yt-lt-spanish",
+      medium: "en",
       title: "Language Transfer — Complete Spanish",
       lang: "es",
       skill: "full",
@@ -789,6 +839,7 @@ window.MASAR = {
     },
     {
       id: "alison-french-beginners",
+      medium: "en",
       title: "French for Beginners",
       lang: "fr",
       skill: "full",
@@ -806,6 +857,7 @@ window.MASAR = {
     },
     {
       id: "coursera-basic-spanish-1",
+      medium: "en",
       title: "Basic Spanish 1: Getting started",
       lang: "es",
       skill: "full",
@@ -823,6 +875,7 @@ window.MASAR = {
     },
     {
       id: "khan-grammar",
+      medium: "en",
       title: "Grammar — Khan Academy",
       lang: "en",
       skill: "grammar",
@@ -840,6 +893,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-mourad-l1",
+      medium: "ar",
       title: "تعلم الإنجليزية مع مراد — المستوى الأول",
       lang: "en",
       skill: "full",
@@ -858,6 +912,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-zamerican-l1",
+      medium: "ar",
       title: "ZAmericanEnglish — كورس إنجليزي كامل من الصفر (المستوى الأول)",
       lang: "en",
       skill: "full",
@@ -876,6 +931,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-khalifa-40",
+      medium: "dub",
       title: "كورس إنجليزي كامل من البداية — 40 درس",
       lang: "en",
       skill: "full",
@@ -893,6 +949,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-egylearn",
+      medium: "ar",
       title: "برنامج تعليم اللغة الإنجليزية — منهج كامل",
       lang: "en",
       skill: "full",
@@ -911,6 +968,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-ninja-a1",
+      medium: "ar",
       title: "أفضل كورس إنجليزي A1 للمبتدئين — Ninja's English",
       lang: "en",
       skill: "full",
@@ -929,6 +987,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-speecher-180",
+      medium: "ar",
       title: "الإنجليزية: دورة في ١٨٠ درسًا — Speecher",
       lang: "en",
       skill: "full",
@@ -946,6 +1005,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-maaroof",
+      medium: "",
       title: "كورس تأسيس إنجليزي من الصفر",
       lang: "en",
       skill: "full",
@@ -963,6 +1023,7 @@ window.MASAR = {
     },
     {
       id: "ar-fr-frenchlanguage",
+      medium: "ar",
       title: "تعلم الفرنسية من الصفر حتى الاحتراف",
       lang: "fr",
       skill: "full",
@@ -981,6 +1042,7 @@ window.MASAR = {
     },
     {
       id: "ar-fr-nouma-a1",
+      medium: "",
       title: "الفرنسية من البداية للاحتراف — المستوى A1",
       lang: "fr",
       skill: "full",
@@ -998,6 +1060,7 @@ window.MASAR = {
     },
     {
       id: "ar-tr-yaparsin",
+      medium: "",
       title: "تعلم التركية من الصفر — المستوى الأول",
       lang: "tr",
       skill: "full",
@@ -1015,6 +1078,7 @@ window.MASAR = {
     },
     {
       id: "ar-de-mira-a1",
+      medium: "dub",
       title: "تعلم الألمانية من الصفر — مستوى A1",
       lang: "de",
       skill: "full",
@@ -1033,6 +1097,7 @@ window.MASAR = {
     },
     {
       id: "ar-de-germantoon",
+      medium: "",
       title: "كورس الألمانية للمبتدئين A1.1",
       lang: "de",
       skill: "full",
@@ -1050,6 +1115,7 @@ window.MASAR = {
     },
     {
       id: "ar-it-ommohamed",
+      medium: "",
       title: "تعلم الإيطالية للمبتدئين من الصفر",
       lang: "it",
       skill: "full",
@@ -1067,6 +1133,7 @@ window.MASAR = {
     },
     {
       id: "ar-es-alfa",
+      medium: "ar",
       title: "كورس شامل لتعلم الإسبانية من الصفر",
       lang: "es",
       skill: "full",
@@ -1085,6 +1152,7 @@ window.MASAR = {
     },
     {
       id: "ar-de-fuer-araber-a1",
+      medium: "ar",
       title: "قواعد الألمانية A1 بالعربي — Deutsch Für Araber",
       lang: "de",
       skill: "full",
@@ -1103,6 +1171,7 @@ window.MASAR = {
     },
     {
       id: "ar-tr-anadil",
+      medium: "ar",
       title: "تعلم التركية بالعربي — منهج ANA-DİL",
       lang: "tr",
       skill: "full",
@@ -1121,6 +1190,7 @@ window.MASAR = {
     },
     {
       id: "ar-es-sahl-a1",
+      medium: "ar",
       title: "إسباني سهل — كورس إسباني من الصفر (A1)",
       lang: "es",
       skill: "full",
@@ -1139,6 +1209,7 @@ window.MASAR = {
     },
     {
       id: "de-dw-deutschtrainer",
+      medium: "en",
       title: "Deutschtrainer — مفردات ألمانية A1–A2",
       lang: "de", skill: "vocab", level: "A1", levelRaw: "A1–A2 (وصف الكورس)",
       source: "DW Learn German",

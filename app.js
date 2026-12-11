@@ -235,7 +235,7 @@
     // ترتيب الكورسات: اللغة، وبعدين المستوى من A0 لفوق، وغير المحدد آخر حاجة
     courses = courses.slice().sort((x, y) => (langRank(x.lang) - langRank(y.lang)) || (levelRank(x.level || "") - levelRank(y.level || "")));
 
-    const state = { lang: "all", skill: "all", level: "all" };
+    const state = { lang: "all", skill: "all", level: "all", medium: "all" };
 
     const chipRow = (el, label, options, key) => {
       el.innerHTML = `<span class="filters__label">${esc(label)}</span>` + options.map((o) => `
@@ -260,6 +260,13 @@
         levels.map((l) => ({ id: l, label: levelLabel(l), count: courses.filter((c) => (c.level || "") === l).length }))
       ), "level");
 
+    const MEDIUM_LABEL = { ar: "شرح بالعربي", en: "شرح بالإنجليزي" };
+    const mediumIds = ["ar", "en"].filter((m) => courses.some((c) => (c.medium || "") === m));
+    chipRow($("filters-medium"), D.filterMediumLabel || "لغة الشرح",
+      [{ id: "all", label: "الكل", count: courses.length }].concat(
+        mediumIds.map((m) => ({ id: m, label: MEDIUM_LABEL[m], count: courses.filter((c) => (c.medium || "") === m).length }))
+      ), "medium");
+
     const durOf = (c) => {
       const m = (c.meta || []).find((x) => /ساعة|ساعات|دقيقة|درس|دروس|صفحة|وحدة|فيديو|حلقة/.test(x));
       return m || "";
@@ -268,11 +275,11 @@
     const card = (c) => {
       const a = ACCESS[c.access] || ACCESS.link;
       return `
-      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-taught="${esc(c.taughtIn || "")}" data-practice="${c.practice ? "true" : ""}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
+      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-taught="${esc(c.taughtIn || "")}" data-medium="${esc(c.medium || "")}" data-practice="${c.practice ? "true" : ""}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
-          ${c.taughtIn === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : (c.taughtIn === "ar-dub" ? `<span class="badge badge--dub">شرح مترجم آليًا</span>` : "")}
+          ${c.medium === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : c.medium === "en" ? `<span class="badge badge--en">شرح بالإنجليزي</span>` : c.medium === "dub" ? `<span class="badge badge--dub">شرح مترجم آليًا</span>` : c.medium === "fr" ? `<span class="badge badge--other">شرح بالفرنسية</span>` : `<span class="badge badge--unknown">لغة الشرح مش متأكدين</span>`}
           ${c.practice ? `<span class="badge badge--practice">مكتبة تدريب — مش كورس</span>` : ""}
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>
@@ -304,7 +311,6 @@
     let sortMode = "level";
     let pageSize = 12;
     let query = "";
-    let onlyAr = false;
 
     const sortList = (list) => {
       const arr = list.slice();
@@ -343,7 +349,7 @@
             && (state.skill === "all" || el.dataset.skill === state.skill)
             && (state.level === "all" || el.dataset.level === state.level)
             && (!query || (el.dataset.search || "").indexOf(query) !== -1)
-            && (!onlyAr || el.dataset.taught === "ar");
+            && (state.medium === "all" || el.dataset.medium === state.medium);
           if (ok) {
             total++;
             if (shown < pageSize) { el.hidden = false; shown++; vis++; } else { el.hidden = true; }
@@ -408,11 +414,6 @@
       const hits = q ? courses.filter((c) => [c.title, c.source, c.desc].join(" ").toLowerCase().indexOf(q) !== -1).slice(0, 6) : [];
       searchList.innerHTML = hits.map((c) => `<button type="button" class="suggest" data-jump="${esc(c.id)}"><span class="suggest__t">${esc(c.title)}</span><span class="suggest__s">${esc(c.source)} · ${esc(levelLabel(c.level))}${c.yt ? " · بيتشغل هنا" : ""}</span></button>`).join("");
       searchList.hidden = hits.length === 0;
-    });
-    $("only-ar").addEventListener("change", (e) => {
-      onlyAr = e.target.checked;
-      pageSize = 12;
-      applyFilters();
     });
     $("sort").addEventListener("change", (e) => {
       sortMode = e.target.value;
