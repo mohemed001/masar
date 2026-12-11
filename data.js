@@ -208,6 +208,20 @@ window.MASAR = {
       note: "الترخيص بيسمح بالنسخ وإعادة النشر غير التجاري مع ذكر المصدر والترخيص."
     },
     {
+      id: "es-mit-spanish-3",
+      medium: "en",
+      title: "MIT Spanish III",
+      lang: "es", skill: "full", level: "B1", levelRaw: "First intermediate-level course (وصف MIT)",
+      source: "MIT OpenCourseWare",
+      url: "https://ocw.mit.edu/courses/21g-703-spanish-iii-spring-2006/",
+      desc: "أول كورس إسباني متوسط من MIT: مراجعة قواعد ومفردات وكتابة مقالات، بمنهج وواجبات ومشاريع ومواد دراسة وامتحانات منشورة كلها على OpenCourseWare.",
+      meta: ["مادة كورس كاملة", "منهج + واجبات + امتحانات"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://ocw.mit.edu/terms/",
+      note: "الترخيص بيسمح بالنسخ وإعادة النشر غير التجاري مع ذكر المصدر والترخيص. الكورس مادة مكتوبة مش فيديوهات."
+    },
+    {
       id: "es-trayectos",
       medium: "en",
       title: "Trayectos — إسباني للمبتدئين",
