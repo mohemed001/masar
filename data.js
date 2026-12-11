@@ -782,7 +782,7 @@ window.MASAR = {
       medium: "en",
       practice: true,
       title: "Reading in Spanish",
-      lang: "es", skill: "reading", level: "A2", levelRaw: "نصوص بالمستوى (وصف الموقع)",
+      lang: "es", skill: "reading", level: "A2", levelRaw: "NIVEL A2 — A2 Spanish reading practice (Elementary) — وصف الموقع",
       source: "Reading in Spanish",
       url: "https://readinginspanish.com/read/a2/",
       desc: "نصوص قراءة إسبانية قصيرة مرتبة بالمستوى، ومعاها أسئلة فهم.",
