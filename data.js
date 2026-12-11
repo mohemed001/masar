@@ -1082,6 +1082,21 @@ window.MASAR = {
       yt: "PL75C2D84F10CEA6F6"
     },
     {
+      id: "ar-en-soma-b1",
+      medium: "ar",
+      taughtIn: "ar",
+      title: "إنجليزي B1 بالعربي — English With Soma",
+      lang: "en", skill: "full", level: "B1", levelRaw: "B1 — المستوى الثالث في سلم CEFR (وصف الموقع)",
+      source: "English With Soma",
+      url: "https://englishwithsoma.com/b1/",
+      desc: "خريطة مستوى B1 كاملة بالعربي: ٨١ درس قواعد مرقّم بالترتيب، و١٨ موضوع كلمات (٧٢٠ كلمة) بالنطق، و١٥ محادثة مترجمة، و١٠ دروس نطق. مجاني بالكامل.",
+      meta: ["٨١ درس قواعد", "٧٢٠ كلمة", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الدروس مفتوحة على الموقع، ومفيش ترخيص منشور بيسمح بإعادة نشرها. أقسام التدريب والمراجعة واختبار المستوى لسه مكتوب عليها «قريبًا»."
+    },
+    {
       id: "ar-en-ninja-a1",
       medium: "ar",
       title: "أفضل كورس إنجليزي A1 للمبتدئين — Ninja's English",
