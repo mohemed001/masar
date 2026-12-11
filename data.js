@@ -910,6 +910,23 @@ window.MASAR = {
       yt: "PL75C2D84F10CEA6F6"
     },
     {
+      id: "ar-en-speecher-180",
+      title: "الإنجليزية: دورة في ١٨٠ درسًا — Speecher",
+      lang: "en",
+      skill: "full",
+      level: "A1",
+      levelRaw: "A1–C1 (وصف الموقع)",
+      source: "Speecher.org",
+      url: "https://speecher.org/ar/english/lessons",
+      desc: "١٨٠ درس مرقّمة من ١ لـ ١٨٠ على خمس مستويات من A1 لـ C1، ٣٦ درس لكل مستوى، وكل خمس دروس مراجعة وكل مستوى بيخلص باختبار. كل درس فيه قواعد ونطق ونص وتمارين، بشرح عربي.",
+      meta: ["180 درس", "A1–C1", "شرح بالعربي", "مجاني بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الشرح عربي، والدروس على موقع Speecher ومفتوحة من غير حساب. مش بنستضيف المحتوى.",
+      taughtIn: "ar"
+    },
+    {
       id: "ar-en-maaroof",
       title: "كورس تأسيس إنجليزي من الصفر",
       lang: "en",
