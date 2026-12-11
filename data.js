@@ -1049,6 +1049,24 @@ window.MASAR = {
       yt: "PLnYrWygAt9ZpJRlIlVHOWXsujZRYKB6PV"
     },
     {
+      id: "ar-tr-anadil",
+      title: "تعلم التركية بالعربي — منهج ANA-DİL",
+      lang: "tr",
+      skill: "full",
+      level: "A1",
+      levelRaw: "من الحروف (اسم القائمة)",
+      source: "ANA-DİL — جامعة الأناضول",
+      url: "https://www.youtube.com/playlist?list=PLn0PVgAwuSBZpkA-99wa9Eq7sc2CJx08Q",
+      desc: "٤٧ محاضرة بشرح عربي لمنهج جامعة الأناضول: تبدأ بالحروف التركية وبعدها القواعد والمفردات والتعبيرات بالترتيب.",
+      meta: ["قائمة تشغيل يوتيوب", "47 محاضرة", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "وصف القائمة بيقول إن المدرّسة بتشرح التركية بالعربي، والفيديوهات على قناة Learn Turkish - Türkçe Öğren على يوتيوب.",
+      taughtIn: "ar",
+      yt: "PLn0PVgAwuSBZpkA-99wa9Eq7sc2CJx08Q"
+    },
+    {
       id: "ar-es-sahl-a1",
       title: "إسباني سهل — كورس إسباني من الصفر (A1)",
       lang: "es",
