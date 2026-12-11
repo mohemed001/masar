@@ -33,7 +33,13 @@
   const skillLabel = (id) => SKILLS[id] || "كورس كامل";
   const levelLabel = (v) => (v ? v : "مش محدد");
   // A level is approximate when the source does not state a CEFR level itself and we mapped its own scheme.
-  const levelStated = (c) => /(A0|A1|A2|B1|B2|C1)/i.test(c.levelRaw || "");
+  const CEFR_RANGE = /(A0|A1|A2|B1|B2|C1|C2)\s*(?:[\u2013\u2014-]|\u0625\u0644\u0649|to)\s*(A0|A1|A2|B1|B2|C1|C2)/i;
+  const levelStated = (c) => {
+    const raw = c.levelRaw || "";
+    // A span like "A0–C1" describes the site, not this card's level, so it does not count as a stated level.
+    if (CEFR_RANGE.test(raw)) return false;
+    return new RegExp("\\b" + (c.level || "") + "\\b", "i").test(raw) || /(A0|A1|A2|B1|B2|C1)/i.test(raw);
+  };
   const levelShown = (c) => (c.level ? (levelStated(c) ? c.level : "≈ " + c.level) : "مش محدد");
   const levelRank = (v) => { const i = LEVELS.indexOf(v); return i === -1 ? LEVELS.length : i; };
   const langRank = (l) => { const i = LANGS.findIndex((x) => x.id === l); return i === -1 ? LANGS.length : i; };
