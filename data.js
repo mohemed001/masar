@@ -1242,6 +1242,21 @@ window.MASAR = {
       yt: "PLnYrWygAt9ZpJRlIlVHOWXsujZRYKB6PV"
     },
     {
+      id: "ar-de-grammatik-b1",
+      medium: "ar",
+      taughtIn: "ar",
+      title: "Deutsch B1 — كورس القواعد الشامل",
+      lang: "de", skill: "grammar", level: "B1", levelRaw: "B1 (اسم قائمة التشغيل)",
+      source: "Deutsch Für Araber (يوتيوب)",
+      url: "https://www.youtube.com/playlist?list=PL_e6Oe_TwMWJnAmBgRrlpjFI45GWJpITP",
+      desc: "كورس قواعد ألماني مستوى B1 بالعربي: ٢١ فيديو، الدروس مرقّمة من [01] لـ [18]، من المبني للمجهول والاسمية لحد ربط الجمل والأسئلة غير المباشرة.",
+      meta: ["٢١ فيديو مرقّم", "شرح بالعربي", "يوتيوب"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "فيديوهات يوتيوب مجانية للمشاهدة، ومفيش ترخيص بيسمح بإعادة نشرها هنا."
+    },
+    {
       id: "ar-de-fuer-araber-a1",
       medium: "ar",
       title: "قواعد الألمانية A1 بالعربي — Deutsch Für Araber",
