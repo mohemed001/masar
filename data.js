@@ -489,6 +489,20 @@ window.MASAR = {
       note: "كورسات DW مجانية على موقعهم، لكن مفيش ترخيص بيسمح بإعادة نشرها هنا."
     },
     {
+      id: "de-dw-why-not-3",
+      medium: "en",
+      title: "Deutsch – warum nicht? — Series 3",
+      lang: "de", skill: "full", level: "B1", levelRaw: "Series 3 من A1–B1 (DW + Goethe-Institut)",
+      source: "Deutsche Welle + Goethe-Institut",
+      url: "https://learngerman.dw.com/en/a1-a2-b1-deutsch-warum-nicht/a-15675417",
+      desc: "السلسلة الثالثة من كورس DW بالتعاون مع معهد جوته: ٢٦ درس مرقّم بالترتيب، كل درس فيه حوار صوتي MP3 وملف PDF للتمارين، وشرح بالإنجليزي.",
+      meta: ["٢٦ درس مرقّم", "صوت + PDF", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الكورس مجاني على موقع DW، لكن مفيش ترخيص بيسمح بإعادة نشره هنا. ده الجزء B1 من كورس Deutsch – warum nicht?."
+    },
+    {
       id: "it-openlearn-getting-started-italian-1",
       medium: "en",
       title: "Getting started with Italian 1",
