@@ -531,6 +531,20 @@ window.MASAR = {
       note: "الكورس مجاني على موقع DW، لكن مفيش ترخيص بيسمح بإعادة نشره هنا. ده الجزء B1 من كورس Deutsch – warum nicht?."
     },
     {
+      id: "it-italianario-b2",
+      medium: "en",
+      title: "Italian B2 — Italianario",
+      lang: "it", skill: "full", level: "B2", levelRaw: "B2 · Upper intermediate (وصف الموقع)",
+      source: "Italianario",
+      url: "https://italianario.com/en/practice/b2/",
+      desc: "كورس إيطالي B2 متكامل: ١٢ وحدة و١٠٣ درس بالترتيب، كل وحدة بتخلط قواعد ومفردات ونص للقراءة أو الاستماع وتنتهي بمراجعة. الشرح بالإنجليزي، ومجاني بدون حساب.",
+      meta: ["١٢ وحدة · ١٠٣ درس", "شرح بالإنجليزي", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الموقع بيقول إن المستوى كله مجاني حتى بدون حساب، ومفيش ترخيص منشور بيسمح بإعادة نشر المواد."
+    },
+    {
       id: "it-openlearn-intermediate-describing-people",
       medium: "en",
       title: "Intermediate Italian: describing people",
