@@ -1117,6 +1117,24 @@ window.MASAR = {
             yt: "PL_Lje8xtkLIrDBN78pbFG5r1xFOIHXIBj"
     },
     {
+      id: "en-it-italymadeeasy",
+      medium: "en",
+      title: "Beginner Italian Course — Italy Made Easy",
+      lang: "it",
+      skill: "full",
+      level: "A1",
+      levelRaw: "Beginner (اسم القائمة)",
+      source: "Italy Made Easy",
+      url: "https://www.youtube.com/playlist?list=PLUcDBadaP5IUJYW6qn2jTH0Ik2EMvAPze",
+      desc: "٣٢ فيديو بشرح إنجليزي، والدروس مرقّمة من Lesson 1 لـ Lesson 30 وبعدها درس ختامي عن إزاي تكمّل للطلاقة. من أساسيات النطق والحروف لحد المحادثة والقواعد.",
+      meta: ["قائمة تشغيل يوتيوب", "32 فيديو", "شرح بالإنجليزي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الشرح بالإنجليزي، والفيديوهات على قناة Italy Made Easy على يوتيوب. مش بنستضيف الفيديوهات.",
+      yt: "PLUcDBadaP5IUJYW6qn2jTH0Ik2EMvAPze"
+    },
+    {
       id: "ar-it-ommohamed",
       medium: "",
       title: "تعلم الإيطالية للمبتدئين من الصفر",
