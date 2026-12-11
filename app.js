@@ -32,6 +32,9 @@
   const skillOf = (c) => (c.skill && SKILLS[c.skill] ? c.skill : "full");
   const skillLabel = (id) => SKILLS[id] || "كورس كامل";
   const levelLabel = (v) => (v ? v : "مش محدد");
+  // A level is approximate when the source does not state a CEFR level itself and we mapped its own scheme.
+  const levelStated = (c) => /(A0|A1|A2|B1|B2|C1)/i.test(c.levelRaw || "");
+  const levelShown = (c) => (c.level ? (levelStated(c) ? c.level : "≈ " + c.level) : "مش محدد");
   const levelRank = (v) => { const i = LEVELS.indexOf(v); return i === -1 ? LEVELS.length : i; };
   const langRank = (l) => { const i = LANGS.findIndex((x) => x.id === l); return i === -1 ? LANGS.length : i; };
   const FREE = {
@@ -277,7 +280,7 @@
       return `
       <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-taught="${esc(c.taughtIn || "")}" data-medium="${esc(c.medium || "")}" data-practice="${c.practice ? "true" : ""}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
         <div class="course__top">
-          <span class="lvl">${esc(levelLabel(c.level))}</span>
+          <span class="lvl" title="${levelStated(c) ? "" : "مستوى تقديري: المصدر مش بيحدد CEFR"}">${esc(levelShown(c))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
           ${c.medium === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : c.medium === "en" ? `<span class="badge badge--en">شرح بالإنجليزي</span>` : c.medium === "dub" ? `<span class="badge badge--dub">شرح مترجم آليًا</span>` : c.medium === "fr" ? `<span class="badge badge--other">شرح بالفرنسية</span>` : `<span class="badge badge--unknown">لغة الشرح مش متأكدين</span>`}
           ${c.practice ? `<span class="badge badge--practice">مكتبة تدريب — مش كورس</span>` : ""}
@@ -287,7 +290,7 @@
           <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>
         </h3>
         <p class="course__source">${esc(c.source)}<span class="course__skill">${esc(skillLabel(skillOf(c)))}</span></p>
-        <p class="course__line">${[levelLabel(c.level), durOf(c), a.short].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}</p>
+        <p class="course__line">${[levelShown(c), durOf(c), a.short].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}</p>
         ${c.freeType ? `<p class="course__free course__free--${esc(c.freeType)}">${esc(FREE[c.freeType] || "")}</p>` : ""}
         <p class="course__learn-t">ماذا هتتعلم</p>
         <p class="course__desc">${esc(c.desc)}</p>
@@ -412,7 +415,7 @@
       applyFilters();
       const q = query;
       const hits = q ? courses.filter((c) => [c.title, c.source, c.desc].join(" ").toLowerCase().indexOf(q) !== -1).slice(0, 6) : [];
-      searchList.innerHTML = hits.map((c) => `<button type="button" class="suggest" data-jump="${esc(c.id)}"><span class="suggest__t">${esc(c.title)}</span><span class="suggest__s">${esc(c.source)} · ${esc(levelLabel(c.level))}${c.yt ? " · بيتشغل هنا" : ""}</span></button>`).join("");
+      searchList.innerHTML = hits.map((c) => `<button type="button" class="suggest" data-jump="${esc(c.id)}"><span class="suggest__t">${esc(c.title)}</span><span class="suggest__s">${esc(c.source)} · ${esc(levelShown(c))}${c.yt ? " · بيتشغل هنا" : ""}</span></button>`).join("");
       searchList.hidden = hits.length === 0;
     });
     $("sort").addEventListener("change", (e) => {
