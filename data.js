@@ -1096,6 +1096,36 @@ window.MASAR = {
       yt: "PL75C2D84F10CEA6F6"
     },
     {
+      id: "ar-en-soma-b2",
+      medium: "ar",
+      taughtIn: "ar",
+      title: "إنجليزي B2 بالعربي — English With Soma",
+      lang: "en", skill: "full", level: "B2", levelRaw: "B2 — المستوى الرابع في سلم CEFR (وصف الموقع)",
+      source: "English With Soma",
+      url: "https://englishwithsoma.com/b2/",
+      desc: "خريطة مستوى B2 كاملة بالعربي: ٥٦ درس قواعد مرقّم بالترتيب، و١٨ موضوع كلمات (٧٢٠ كلمة)، و١٥ محادثة مترجمة، و١٠ دروس نطق. مجاني بالكامل.",
+      meta: ["٥٦ درس قواعد", "٧٢٠ كلمة", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الدروس مفتوحة على الموقع، ومفيش ترخيص منشور بيسمح بإعادة نشرها. أقسام التدريب والمراجعة واختبار المستوى لسه «قريبًا»."
+    },
+    {
+      id: "ar-en-soma-a2",
+      medium: "ar",
+      taughtIn: "ar",
+      title: "إنجليزي A2 بالعربي — English With Soma",
+      lang: "en", skill: "full", level: "A2", levelRaw: "A2 — المستوى الثاني في سلم CEFR (وصف الموقع)",
+      source: "English With Soma",
+      url: "https://englishwithsoma.com/a2/",
+      desc: "خريطة مستوى A2 كاملة بالعربي: ٧٠ درس قواعد مرقّم بالترتيب، و١٦ موضوع كلمات (٦٤٠ كلمة)، و١٥ محادثة مترجمة، و١٠ دروس نطق. مجاني بالكامل.",
+      meta: ["٧٠ درس قواعد", "٦٤٠ كلمة", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الدروس مفتوحة على الموقع، ومفيش ترخيص منشور بيسمح بإعادة نشرها. أقسام التدريب والمراجعة واختبار المستوى لسه «قريبًا»."
+    },
+    {
       id: "ar-en-soma-b1",
       medium: "ar",
       taughtIn: "ar",
