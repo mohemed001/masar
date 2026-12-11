@@ -910,6 +910,24 @@ window.MASAR = {
       yt: "PL75C2D84F10CEA6F6"
     },
     {
+      id: "ar-en-ninja-a1",
+      title: "أفضل كورس إنجليزي A1 للمبتدئين — Ninja's English",
+      lang: "en",
+      skill: "full",
+      level: "A1",
+      levelRaw: "A1 (اسم القائمة)",
+      source: "Anas Sallam - Ninja’s English",
+      url: "https://www.youtube.com/playlist?list=PLWx8CAVuX_Iwqupq7ri3zDK7G4vIVTsD2",
+      desc: "٢٣ درس مرقّمة من ٠ لـ ٢٢ بتركيز على المحادثة: التعريف بالنفس، تكوين الجمل، الوصف، الاتجاهات، الوقت والتاريخ، أجزاء الجسم، الطقس، الملابس، والروتين اليومي.",
+      meta: ["قائمة تشغيل يوتيوب", "23 درس", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar",
+      yt: "PLWx8CAVuX_Iwqupq7ri3zDK7G4vIVTsD2"
+    },
+    {
       id: "ar-en-speecher-180",
       title: "الإنجليزية: دورة في ١٨٠ درسًا — Speecher",
       lang: "en",
