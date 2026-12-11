@@ -1049,6 +1049,24 @@ window.MASAR = {
       yt: "PLnYrWygAt9ZpJRlIlVHOWXsujZRYKB6PV"
     },
     {
+      id: "ar-de-fuer-araber-a1",
+      title: "قواعد الألمانية A1 بالعربي — Deutsch Für Araber",
+      lang: "de",
+      skill: "full",
+      level: "A1",
+      levelRaw: "A1 (اسم القائمة)",
+      source: "Deutsch Für Araber",
+      url: "https://www.youtube.com/playlist?list=PL_e6Oe_TwMWIhJg2Wopht7hdXZv-DnYg5",
+      desc: "٣٣ درس قواعد ألمانية بشرح عربي، مرقّمة من ١: الضمائر، haben und sein، أدوات التعريف der/die/das، تصريف الأفعال، ترتيب الجملة، وأدوات الربط.",
+      meta: ["قائمة تشغيل يوتيوب", "33 درس", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الكورس في القواعد بالأساس (مش الأربع مهارات)، والشرح بالعربي والفيديوهات على قناة Deutsch Für Araber على يوتيوب.",
+      taughtIn: "ar",
+      yt: "PL_e6Oe_TwMWIhJg2Wopht7hdXZv-DnYg5"
+    },
+    {
       id: "ar-tr-anadil",
       title: "تعلم التركية بالعربي — منهج ANA-DİL",
       lang: "tr",
