@@ -268,11 +268,12 @@
     const card = (c) => {
       const a = ACCESS[c.access] || ACCESS.link;
       return `
-      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-taught="${esc(c.taughtIn || "")}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
+      <article class="course" id="course-${esc(c.id)}" data-lang="${esc(c.lang)}" data-level="${esc(c.level || "")}" data-skill="${esc(skillOf(c))}" data-access="${esc(c.access)}" data-taught="${esc(c.taughtIn || "")}" data-practice="${c.practice ? "true" : ""}" data-search="${esc([c.title, c.source, c.desc, levelLabel(c.level), skillLabel(skillOf(c)), (c.meta || []).join(" ")].join(" ").toLowerCase())}">
         <div class="course__top">
           <span class="lvl">${esc(levelLabel(c.level))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
           ${c.taughtIn === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : (c.taughtIn === "ar-dub" ? `<span class="badge badge--dub">شرح مترجم آليًا</span>` : "")}
+          ${c.practice ? `<span class="badge badge--practice">مكتبة تدريب — مش كورس</span>` : ""}
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>
         <h3 class="course__title">

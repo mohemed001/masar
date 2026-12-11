@@ -26,12 +26,12 @@ window.MASAR = {
   kindsTitle: "عايز تتعلم إيه؟",
   kindsLede: "اختار نوع التعلم وهنوريك الكورسات بتاعته في كل اللغات. أو انزل تحت وابدأ باللغة.",
   skillsDesc: {
-    grammar: "شرح القواعد وتمارين مرتبة بالمستوى.",
-    listening: "بودكاست وحلقات صوتية بنصوص.",
-    reading: "نصوص وأخبار مبسطة بأسئلة فهم.",
-    speaking: "نطق ومحادثة وتعبيرات دارجة.",
-    vocab: "كلمات وتعبيرات شائعة.",
-    exams: "نماذج امتحانات رسمية وتدريب."
+    grammar: "شرح وتمارين ومراجع قواعد — مش كورس كامل.",
+    listening: "بودكاست وحلقات صوتية بنصوص — مش كورس كامل.",
+    reading: "نصوص وأخبار مبسطة بأسئلة فهم — مش كورس كامل.",
+    speaking: "نطق ومحادثات وتمارين — مش كورس كامل.",
+    vocab: "كلمات وتعبيرات شائعة، بترتيب دروس.",
+    exams: "نماذج امتحانات رسمية — مش كورس."
   },
   filterLangLabel: "اللغة",
   filterSkillLabel: "نوع التعلم",
@@ -384,6 +384,7 @@ window.MASAR = {
     },
     {
       id: "fr-tv5monde-apprendre",
+      practice: true,
       title: "Apprendre le français — TV5MONDE",
       lang: "fr", skill: "listening", level: "A1", levelRaw: "مستويات من A1 لفوق (وصف الموقع)",
       source: "TV5MONDE",
@@ -566,6 +567,7 @@ window.MASAR = {
     },
     {
       id: "en-breaking-news-english",
+      practice: true,
       title: "Breaking News English",
       lang: "en", skill: "reading", level: "A2", levelRaw: "دروس بمستويات متعددة (وصف الموقع)",
       source: "Breaking News English",
@@ -579,6 +581,7 @@ window.MASAR = {
     },
     {
       id: "en-perfect-english-grammar",
+      practice: true,
       title: "Perfect English Grammar",
       lang: "en", skill: "grammar", level: "A1", levelRaw: "من المبتدئ للمتقدم (وصف الموقع)",
       source: "Perfect English Grammar",
@@ -592,6 +595,7 @@ window.MASAR = {
     },
     {
       id: "es-grammar-in-context",
+      practice: true,
       title: "Spanish Grammar in Context",
       lang: "es", skill: "grammar", level: "A2", levelRaw: "مرجع قواعد (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
@@ -605,6 +609,7 @@ window.MASAR = {
     },
     {
       id: "es-notes-in-spanish",
+      practice: true,
       title: "Notes in Spanish",
       lang: "es", skill: "listening", level: "A2", levelRaw: "مستويات من المبتدئ للمتقدم (وصف الموقع)",
       source: "Notes in Spanish",
@@ -618,6 +623,7 @@ window.MASAR = {
     },
     {
       id: "fr-tex-grammar",
+      practice: true,
       title: "Tex's French Grammar",
       lang: "fr", skill: "grammar", level: "A1", levelRaw: "مرجع قواعد (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
@@ -631,6 +637,7 @@ window.MASAR = {
     },
     {
       id: "fr-rfi-facile",
+      practice: true,
       title: "Le français facile avec RFI",
       lang: "fr", skill: "listening", level: "A1", levelRaw: "أخبار مبسطة (وصف الموقع)",
       source: "RFI — الإذاعة الفرنسية العالمية",
@@ -644,6 +651,7 @@ window.MASAR = {
     },
     {
       id: "fr-1jour1actu",
+      practice: true,
       title: "1jour1actu",
       lang: "fr", skill: "reading", level: "A2", levelRaw: "أخبار للمبتدئين (وصف الموقع)",
       source: "Milan Presse",
@@ -657,6 +665,7 @@ window.MASAR = {
     },
     {
       id: "fr-bonjour-de-france",
+      practice: true,
       title: "Bonjour de France",
       lang: "fr", skill: "grammar", level: "A1", levelRaw: "دروس وتمارين بالمستوى (وصف الموقع)",
       source: "Bonjour de France",
@@ -670,6 +679,7 @@ window.MASAR = {
     },
     {
       id: "de-grimm-grammar",
+      practice: true,
       title: "Grimm Grammar",
       lang: "de", skill: "grammar", level: "A1", levelRaw: "مرجع قواعد (وصف الموقع)",
       source: "COERLL — جامعة تكساس",
@@ -683,6 +693,7 @@ window.MASAR = {
     },
     {
       id: "es-reading-in-spanish",
+      practice: true,
       title: "Reading in Spanish",
       lang: "es", skill: "reading", level: "A2", levelRaw: "نصوص بالمستوى (وصف الموقع)",
       source: "Reading in Spanish",
@@ -696,6 +707,7 @@ window.MASAR = {
     },
     {
       id: "es-kwiziq-reading",
+      practice: true,
       title: "Kwiziq — Spanish Reading Practice",
       lang: "es", skill: "reading", level: "A1", levelRaw: "من المبتدئ لفوق (وصف الموقع)",
       source: "Kwiziq Spanish",
@@ -709,6 +721,7 @@ window.MASAR = {
     },
     {
       id: "es-proficiency-exercises",
+      practice: true,
       title: "Spanish Proficiency Exercises",
       lang: "es", skill: "speaking", level: "A2", levelRaw: "مستويات من المبتدئ للمتقدم (وصف الموقع)",
       source: "جامعة تكساس — LAITS",
