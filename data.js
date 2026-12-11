@@ -1125,6 +1125,21 @@ window.MASAR = {
       note: "الدروس مفتوحة على الموقع، ومفيش ترخيص منشور بيسمح بإعادة نشرها. أقسام التدريب والمراجعة واختبار المستوى لسه «قريبًا»."
     },
     {
+      id: "ar-en-soma-a1",
+      medium: "ar",
+      taughtIn: "ar",
+      title: "إنجليزي A1 بالعربي — English With Soma",
+      lang: "en", skill: "full", level: "A1", levelRaw: "A1 — المستوى الأول في سلم CEFR (وصف الموقع)",
+      source: "English With Soma",
+      url: "https://englishwithsoma.com/a1/",
+      desc: "أول مستوى في خريطة سوما: ٥٣ درس قواعد مرقّم بالترتيب، و٢٣ موضوع كلمات (٨٧٩ كلمة)، و١٥ محادثة مترجمة، و١٢ نقطة نطق. مجاني بالكامل.",
+      meta: ["٥٣ درس قواعد", "٨٧٩ كلمة", "شرح بالعربي"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الدروس مفتوحة على الموقع، ومفيش ترخيص منشور بيسمح بإعادة نشرها."
+    },
+    {
       id: "ar-en-soma-a2",
       medium: "ar",
       taughtIn: "ar",
@@ -1341,6 +1356,21 @@ window.MASAR = {
       note: "الشرح بالعربي، والفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
       taughtIn: "ar",
       yt: "PLnYrWygAt9ZpJRlIlVHOWXsujZRYKB6PV"
+    },
+    {
+      id: "ar-de-grammatik-a2",
+      medium: "ar",
+      taughtIn: "ar",
+      title: "Deutsch A2 — قواعد ألماني",
+      lang: "de", skill: "grammar", level: "A2", levelRaw: "A2 (اسم قائمة التشغيل)",
+      source: "Deutsch Für Araber (يوتيوب)",
+      url: "https://www.youtube.com/playlist?list=PL_e6Oe_TwMWJkWSkKqrEi5yHrOZG-cY0s",
+      desc: "كورس قواعد ألماني مستوى A2 بالعربي: ٢٦ فيديو، من الـ Perfekt والـ Präteritum والأفعال الانعكاسية للجمل الثانوية بأدوات الربط والمقارنة. شرح وأمثلة وترجمة عربية.",
+      meta: ["٢٦ فيديو", "شرح بالعربي", "يوتيوب"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "فيديوهات يوتيوب مجانية للمشاهدة، ومفيش ترخيص بيسمح بإعادة نشرها هنا. الكورس قواعد بس."
     },
     {
       id: "ar-de-grammatik-b1",
