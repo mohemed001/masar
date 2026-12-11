@@ -1005,7 +1005,7 @@ window.MASAR = {
     },
     {
       id: "ar-en-maaroof",
-      medium: "",
+      medium: "ar",
       title: "كورس تأسيس إنجليزي من الصفر",
       lang: "en",
       skill: "full",
@@ -1019,6 +1019,7 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar",
             yt: "PLpbxsvWvXj-jg7tdCNywxFpPa_zd6MnbZ"
     },
     {
@@ -1042,7 +1043,7 @@ window.MASAR = {
     },
     {
       id: "ar-fr-nouma-a1",
-      medium: "",
+      medium: "dub",
       title: "الفرنسية من البداية للاحتراف — المستوى A1",
       lang: "fr",
       skill: "full",
@@ -1056,11 +1057,12 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar-dub",
             yt: "PL8giuXZQOjfYm8pFKk9NXs30bZjNkNyPW"
     },
     {
       id: "ar-tr-yaparsin",
-      medium: "",
+      medium: "ar",
       title: "تعلم التركية من الصفر — المستوى الأول",
       lang: "tr",
       skill: "full",
@@ -1074,6 +1076,7 @@ window.MASAR = {
       licence: "بدون ترخيص يسمح بإعادة النشر",
       licenceUrl: "",
       note: "الفيديوهات على قناة صاحبها على يوتيوب. مش بنستضيف الفيديوهات.",
+      taughtIn: "ar",
             yt: "PLhGsy5f_c71DB156kUr5_i0O1gKwZJHS-"
     },
     {
