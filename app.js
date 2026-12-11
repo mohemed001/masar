@@ -269,8 +269,8 @@
         levels.map((l) => ({ id: l, label: levelLabel(l), count: courses.filter((c) => (c.level || "") === l).length }))
       ), "level");
 
-    const MEDIUM_LABEL = { ar: "شرح بالعربي", en: "شرح بالإنجليزي" };
-    const mediumIds = ["ar", "en"].filter((m) => courses.some((c) => (c.medium || "") === m));
+    const MEDIUM_LABEL = { ar: "شرح بالعربي", en: "شرح بالإنجليزي", fr: "شرح بالفرنسية", es: "شرح بالإسبانية", dub: "شرح مترجم آليًا" };
+    const mediumIds = Object.keys(MEDIUM_LABEL).filter((m) => courses.some((c) => (c.medium || "") === m));
     chipRow($("filters-medium"), D.filterMediumLabel || "لغة الشرح",
       [{ id: "all", label: "الكل", count: courses.length }].concat(
         mediumIds.map((m) => ({ id: m, label: MEDIUM_LABEL[m], count: courses.filter((c) => (c.medium || "") === m).length }))
@@ -288,7 +288,7 @@
         <div class="course__top">
           <span class="lvl" title="${levelStated(c) ? "" : "مستوى تقديري: المصدر مش بيحدد CEFR"}">${esc(levelShown(c))}</span>
           <span class="badge ${c.yt ? "badge--play" : "badge--out"}">${c.yt ? "بيتشغل هنا" : "بيفتح المصدر"}</span>
-          ${c.medium === "ar" ? `<span class="badge badge--ar">شرح بالعربي</span>` : c.medium === "en" ? `<span class="badge badge--en">شرح بالإنجليزي</span>` : c.medium === "dub" ? `<span class="badge badge--dub">شرح مترجم آليًا</span>` : c.medium === "fr" ? `<span class="badge badge--other">شرح بالفرنسية</span>` : `<span class="badge badge--unknown">لغة الشرح مش متأكدين</span>`}
+          ${(() => { const mb = { ar: ["شرح بالعربي", "badge--ar"], en: ["شرح بالإنجليزي", "badge--en"], dub: ["شرح مترجم آليًا", "badge--dub"], fr: ["شرح بالفرنسية", "badge--other"], es: ["شرح بالإسبانية", "badge--other"] }[c.medium] || ["لغة الشرح مش متأكدين", "badge--unknown"]; return `<span class="badge ${mb[1]}">${mb[0]}</span>`; })()}
           ${c.practice ? `<span class="badge badge--practice">مكتبة تدريب — مش كورس</span>` : ""}
           <span class="badge ${a.cls}">${esc(a.label)}</span>
         </div>

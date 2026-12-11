@@ -807,6 +807,20 @@ window.MASAR = {
       note: "النصوص مجانية على الموقع، ومفيش ترخيص بيسمح بإعادة نشرها هنا."
     },
     {
+      id: "es-aprendessa-b2",
+      medium: "es",
+      title: "Español B2 — Aprendessa",
+      lang: "es", skill: "full", level: "B2", levelRaw: "Nivel B2 del MCER (وصف الموقع)",
+      source: "Aprendessa",
+      url: "https://aprendessa.com/nivel-b2/",
+      desc: "كورس إسباني مستوى B2 مجاني: ١٢ وحدة مرقّمة و٦٠ قسم بصوت وتمارين واختبار في آخر كل وحدة، من الشرح بالإسبانية. مجاني وبدون تسجيل.",
+      meta: ["١٢ وحدة", "صوت + تمارين", "بدون تسجيل"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "الكورس مجاني ومفتوح بدون تسجيل، ومفيش ترخيص منشور بيسمح بإعادة نشر المواد، فإحنا بنوصّل باللينك بس."
+    },
+    {
       id: "es-kwiziq-reading",
       medium: "en",
       practice: true,
