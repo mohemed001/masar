@@ -362,6 +362,20 @@ window.MASAR = {
       note: "المواد من إنتاج الحكومة الأمريكية ومتاحة كملكية عامة، تقدر تحمّلها وتعيد استخدامها."
     },
     {
+      id: "fr-openlearn-upper-intermediate-cinema",
+      medium: "fr",
+      title: "Upper intermediate French: discovering French cinema",
+      lang: "fr", skill: "full", level: "B1", levelRaw: "Level 2: Intermediate (OpenLearn) — الكورس معظمه بالفرنسي",
+      source: "OpenLearn — الجامعة المفتوحة (UK)",
+      url: "https://www.open.edu/openlearn/languages/upper-intermediate-french-discovering-french-cinema/content-section-0",
+      desc: "كورس فرنسي فوق المتوسط (٦ ساعات) عن السينما الفرنسية: مقارنات وأفعال بحروف جر ومصدر، وكتابة مراجعة فيلم. معظم الشرح والمواد بالفرنسي.",
+      meta: ["٦ ساعات", "شرح بالفرنسي", "شهادة مشاركة"],
+      access: "open",
+      licence: "CC BY-NC-SA 4.0",
+      licenceUrl: "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      note: "الترخيص للاستخدام غير التجاري مع ذكر المصدر، وبعض المواد من طرف ثالث مستثناة من الترخيص."
+    },
+    {
       id: "fr-openlearn-intermediate-holiday-plans",
       medium: "en",
       title: "Intermediate French: Holiday plans",
