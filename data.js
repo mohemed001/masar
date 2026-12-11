@@ -880,6 +880,36 @@ window.MASAR = {
       freeType: "full"
     },
     {
+      id: "en-alison-diploma-b2",
+      medium: "en",
+      title: "Diploma in English — B2 Level",
+      lang: "en", skill: "full", level: "B2", levelRaw: "B2 Level (اسم الكورس على Alison)",
+      source: "Alison (Advance Learning)",
+      url: "https://alison.com/course/diploma-in-english-b2-level",
+      desc: "دبلومة إنجليزي مستوى B2 على Alison: ١٣ وحدة مرقّمة بالترتيب من الصفات والظروف للشرط الثالث، فيديو وتمارين، ١٥–٢٠ ساعة.",
+      meta: ["١٣ وحدة", "فيديو", "شهادة اختيارية بفلوس"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "التعلم مجاني بالكامل، والشهادة بس هي اللي بفلوس.",
+      freeType: "audit"
+    },
+    {
+      id: "en-alison-diploma-c1",
+      medium: "en",
+      title: "Diploma in English — C1 Level",
+      lang: "en", skill: "full", level: "C1", levelRaw: "C1 Level (اسم الكورس على Alison)",
+      source: "Alison (Advance Learning)",
+      url: "https://alison.com/course/diploma-in-english-c1-level",
+      desc: "دبلومة إنجليزي مستوى C1 على Alison: ١٣ وحدة مرقّمة بتتكلم عن السياسة والشخصيات والقضايا العالمية بقواعد متقدمة، فيديو وتمارين، ١٥–٢٠ ساعة.",
+      meta: ["١٣ وحدة", "فيديو", "شهادة اختيارية بفلوس"],
+      access: "link",
+      licence: "بدون ترخيص يسمح بإعادة النشر",
+      licenceUrl: "",
+      note: "التعلم مجاني بالكامل، والشهادة بس هي اللي بفلوس.",
+      freeType: "audit"
+    },
+    {
       id: "alison-french-beginners",
       medium: "en",
       title: "French for Beginners",
